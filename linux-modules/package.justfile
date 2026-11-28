@@ -2,15 +2,13 @@ pkg_name := env_var_or_default("PKG_NAME", "UNDEFINED")
 pkg_version := env_var_or_default("PKG_VERSION", "UNDEFINED")
 destdir := env_var_or_default("DESTDIR", "UNDEFINED")
 
-llvm_flags := "CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1"
-
 build:
     # Nothing to compile, it's already compiled by linux-mainline.
 
 package:
-    # Install driver modules using the build tree at /usr/lib/freeside/linux/linux-mainline
+    # Install driver modules using the build tree at /usr/lib/freeside/linux/mainline
     mkdir -p "{{destdir}}"/usr/lib/modules
-    cp -r /usr/lib/freeside/linux/mainline/lib/modules/ /usr/lib/modules
+    cp -r /usr/lib/freeside/linux/mainline/lib/modules/. "{{destdir}}"/usr/lib/modules/
 
     # Strip debugging symbols and remove transient development symlinks
     find "{{destdir}}"/usr/lib/modules/ -name "*.ko" -exec llvm-objcopy --strip-debug {} \;
