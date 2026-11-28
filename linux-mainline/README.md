@@ -4,18 +4,18 @@ Pristine Mainline Linux Kernel compiled with LLVM and stitched into an atomic UK
 
 | Package | Version | Source URL | Checksum |
 |---------|---------|------------|----------|
-| linux-mainline | 7.1.0 | https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.1.tar.xz | 691f44797fbe790dc8a321604c927087526ad27b6d649925d60f8eed0a2564a0 |
+| linux-mainline | 7.3.6 | https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.6.tar.xz | 8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723 |
 
 ## Upgrade Notes
 
-- Verified that the kernel compiles cleanly out-of-the-box using Clang/LLVM toolchain with `CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1`.
+- Upgraded to upstream `7.3.6` and verified clean Clang/LLVM build (`CC=clang LD=ld.lld LLVM=1 LLVM_IAS=1`) with `elfutils` `0.197`.
 - Verified packaging is fully reproducible and the unified kernel image (UKI) assembly finishes successfully.
-- Updated source SHA-256 checksum in this README to match the official `package.manifest` signature: `691f44797fbe790dc8a321604c927087526ad27b6d649925d60f8eed0a2564a0`.
+- Updated source SHA-256 checksum in this README to match the official `package.manifest` signature: `8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723`.
 - Applied a workaround for build environments where the host toolchain or user-space compilation includes `include/uapi/linux/swab.h` but fails due to `__attribute_const__` being undefined. Injected fallback definition of `__attribute_const__` in `swab.h`.
 
 ## Modern Distro Adjustments & Legacy Drops
 
-Freeside is a modern, x86_64-only Linux distribution focused on security and predictability. The default kernel configuration [freeside_defconfig](file:///home/dq/Code/freeside/packages/linux-mainline/files/freeside_defconfig) has been optimized to exclude legacy and obsolete components:
+Freeside is a modern, x86_64-only Linux distribution focused on security and predictability. The default kernel configuration [freeside_defconfig](files/freeside_defconfig) has been optimized to exclude legacy and obsolete components:
 
 ### 1. Compiler-Agnostic Scaffolding
 * **Stripped Probed Compiler Variables:** Removed `CONFIG_CC_VERSION_TEXT` (originally containing host-probed gcc compiler version strings), `CONFIG_CC_IS_GCC`, `CONFIG_GCC_VERSION`, and `CONFIG_CLANG_VERSION`. The Kconfig system will dynamically probe the actual LLVM/Clang compiler during sandboxed builds.
