@@ -7,7 +7,7 @@ group = "system"
 
 [[sources]]
 file = "fstools"
-checksum = { algorithm = "sha256", value = "c78e4cbaa8698c4339d086e05f970bf265cbaa6d0652f971e2fb80b07498e101" }
+checksum = { algorithm = "sha256", value = "6e04257867b7b69ec4837b34e473476186bc60d434ed12e00bda0f58bdf6aa04" }
 
 [build]
 dependencies = ["python3"]
