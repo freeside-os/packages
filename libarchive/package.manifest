@@ -1,13 +1,13 @@
 [package]
 name = "libarchive"
-version = "3.7.9"
+version = "3.8.11"
 description = "Multi-format archive and compression library"
 dependencies = ["musl", "zlib"]
 group = "system"
 
 [[sources]]
-url = "https://github.com/libarchive/libarchive/releases/download/v3.7.9/libarchive-3.7.9.tar.gz"
-checksum = { algorithm = "sha256", value = "aa90732c5a6bdda52fda2ad468ac98d75be981c15dde263d7b5cf6af66fd009f" }
+url = "https://github.com/libarchive/libarchive/releases/download/v3.8.11/libarchive-3.8.11.tar.gz"
+checksum = { algorithm = "sha256", value = "900fe9fc7237c2b04f090f3c3648de8fe597525771f5035016537ce2d667d12b" }
 
 [build]
 
