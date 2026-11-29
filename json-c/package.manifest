@@ -1,10 +1,10 @@
 [package]
 name = "json-c"
-version = "0.17"
+version = "0.19"
 group = "system"
 description = "A JSON implementation in C"
 dependencies = ["cmake", "ninja"]
 
 [[sources]]
-url = "https://github.com/json-c/json-c/archive/refs/tags/json-c-0.17-20230812.tar.gz"
-checksum = { algorithm = "sha256", value = "024d302a3aadcbf9f78735320a6d5aedf8b77876c8ac8bbb95081ca55054c7eb" }
+url = "https://github.com/json-c/json-c/archive/refs/tags/json-c-0.19-20260627.tar.gz"
+checksum = { algorithm = "sha256", value = "f17a6d7d265cf840dfd8f0f46a606d98c6b5b26dc7cfe27275d1546a213086c8" }
