@@ -1,13 +1,13 @@
 [package]
 name = "libcap"
-version = "2.70"
+version = "2.78"
 description = "POSIX 1003.1e capabilities library"
 dependencies = ["musl"]
 group = "system"
 
 [[sources]]
-url = "https://mirrors.edge.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.70.tar.xz"
-checksum = { algorithm = "sha256", value = "23a6ef8aadaf1e3e875f633bb2d116cfef8952dba7bc7c569b13458e1952b30f" }
+url = "https://mirrors.edge.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz"
+checksum = { algorithm = "sha256", value = "0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11" }
 
 [build]
 dependencies = ["musl"]
