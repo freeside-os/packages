@@ -1,17 +1,17 @@
 [package]
 name = "sqlite"
-version = "3.48.0-r1"
+version = "3.54.1"
 description = "Self-contained, serverless, zero-configuration SQL database engine"
 dependencies = ["musl"]
 group = "base"
 
 [[sources]]
-url = "https://www.sqlite.org/2024/sqlite-autoconf-3450300.tar.gz"
-checksum = { algorithm = "sha256", value = "b2809ca53124c19c60f42bf627736eae011afdcc205bb48270a5ee9a38191531" }
+url = "https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz"
+checksum = { algorithm = "sha256", value = "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e" }
 
 [build]
 dependencies = ["musl"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr"
-SQLITE_CODE = "3450300"
+SQLITE_CODE = "3540100"
