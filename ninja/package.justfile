@@ -1,5 +1,5 @@
 build:
-    tar -xf v1.12.1.tar.gz
+    tar -xf "v$PKG_VERSION.tar.gz"
     cd $PKG_NAME-$PKG_VERSION && ./configure.py --bootstrap
 
 package:
