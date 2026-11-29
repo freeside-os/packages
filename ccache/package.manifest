@@ -1,13 +1,13 @@
 [package]
 name = "ccache"
-version = "4.10.2"
+version = "4.14.3"
 description = "A fast compiler cache"
 dependencies = ["musl"]
 group = "builder"
 
 [[sources]]
-url = "https://github.com/ccache/ccache/releases/download/v4.10.2/ccache-4.10.2.tar.xz"
-checksum = { algorithm = "sha256", value = "c0b85ddfc1a3e77b105ec9ada2d24aad617fa0b447c6a94d55890972810f0f5a" }
+url = "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3.tar.xz"
+checksum = { algorithm = "sha256", value = "e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d" }
 
 [build]
 dependencies = ["musl", "cmake"]
