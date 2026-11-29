@@ -1,13 +1,13 @@
 [package]
 name = "ca-certificates"
-version = "2024.07.02"
+version = "2026.11.05"
 description = "Mozilla CA certificate bundle for TLS verification"
 dependencies = []
 group = "base"
 
 [[sources]]
-url = "https://curl.se/ca/cacert-2024-07-02.pem"
-checksum = { algorithm = "sha256", value = "1bf458412568e134a4514f5e170a328d11091e071c7110955c9884ed87972ac9" }
+url = "https://curl.se/ca/cacert-2026-11-05.pem"
+checksum = { algorithm = "sha256", value = "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285" }
 
 [build]
 dependencies = []

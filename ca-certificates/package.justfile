@@ -4,7 +4,7 @@ build:
 package:
     mkdir -p "$DESTDIR/usr/share/ca-certificates"
     mkdir -p "$DESTDIR/etc/ssl/certs"
-    cp cacert-2024-07-02.pem "$DESTDIR/usr/share/ca-certificates/ca-certificates.crt"
+    cp "cacert-$(printf '%s' "$PKG_VERSION" | tr '.' '-').pem" "$DESTDIR/usr/share/ca-certificates/ca-certificates.crt"
     ln -sf /usr/share/ca-certificates/ca-certificates.crt "$DESTDIR/etc/ssl/certs/ca-certificates.crt"
     ln -sf certs/ca-certificates.crt "$DESTDIR/etc/ssl/cert.pem"
     chmod 644 "$DESTDIR/usr/share/ca-certificates/ca-certificates.crt"
