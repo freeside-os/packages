@@ -1,16 +1,16 @@
 [package]
 name = "rsync"
-version = "3.3.0"
+version = "3.5.2"
 description = "A fast, versatile, remote (and local) file-copying tool"
 dependencies = ["musl", "zlib"]
 group = "base"
 
 [[sources]]
-url = "https://download.samba.org/pub/rsync/src/rsync-3.3.0.tar.gz"
-checksum = { algorithm = "sha256", value = "7399e9a6708c32d678a72a63219e96f23be0be2336e50fd1348498d07041df90" }
+url = "https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz"
+checksum = { algorithm = "sha256", value = "a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8" }
 
 [build]
 
 [build.environment]
-CONFIGURE_ARGS = "--prefix=/usr --disable-xxhash --disable-zstd --disable-lz4"
+CONFIGURE_ARGS = "--prefix=/usr --disable-xxhash --disable-zstd --disable-lz4 --disable-idn"
 dependencies = ["musl", "zlib", "make"]
