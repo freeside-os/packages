@@ -1,13 +1,13 @@
 [package]
 name = "meson"
-version = "1.4.0"
+version = "1.12.1"
 description = "High-productivity build system"
 dependencies = ["musl", "ninja", "python3"]
 group = "builder"
 
 [[sources]]
-url = "https://github.com/mesonbuild/meson/releases/download/1.4.0/meson-1.4.0.tar.gz"
-checksum = { algorithm = "sha256", value = "8fd6630c25c27f1489a8a0392b311a60481a3c161aa699b330e25935b750138d" }
+url = "https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz"
+checksum = { algorithm = "sha256", value = "ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743" }
 
 [build]
 dependencies = ["musl", "ninja", "python3", "setuptools"]
