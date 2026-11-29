@@ -1,17 +1,17 @@
 [package]
 name = "tzdata"
-version = "2026b"
+version = "2026f"
 description = "Time Zone Database"
 dependencies = ["musl"]
 group = "system"
 
 [[sources]]
-url = "https://data.iana.org/time-zones/releases/tzcode2026b.tar.gz"
-checksum = { algorithm = "sha256", value = "37e9ed8427f5d3521c22fc58e293cbfb043d70eedf1003870b33f363f61ca344" }
+url = "https://data.iana.org/time-zones/releases/tzcode2026f.tar.gz"
+checksum = { algorithm = "sha256", value = "5a18da01393679ef2559214dc687563f7f3d05691f6f58b7fbc0166f3e796cd6" }
 
 [[sources]]
-url = "https://data.iana.org/time-zones/releases/tzdata2026b.tar.gz"
-checksum = { algorithm = "sha256", value = "114543d9f19a6bfeb5bca43686aea173d38755a3db1f2eec112647ae92c6f544" }
+url = "https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz"
+checksum = { algorithm = "sha256", value = "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d" }
 
 [build]
 dependencies = ["musl"]
