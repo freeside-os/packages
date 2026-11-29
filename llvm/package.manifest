@@ -1,13 +1,13 @@
 [package]
 name = "llvm"
-version = "18.1.6"
+version = "23.1.6"
 description = "The LLVM Compiler Infrastructure (including Clang, LLD, Compiler-RT)"
 dependencies = ["musl"]
 group = "builder"
 
 [[sources]]
-url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.6/llvm-project-18.1.6.src.tar.xz"
-checksum = { algorithm = "sha256", value = "bd4b4cb6374bcd5fc5a3ba60cb80425d29da34f316b8821abc12c0db225cf6b4" }
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
+checksum = { algorithm = "sha256", value = "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da" }
 
 [build]
 dependencies = ["musl", "cmake", "make"]
