@@ -1,6 +1,7 @@
 build:
     tar -xf $PKG_VERSION.tar.gz
-    cd coreutils-$PKG_VERSION && cargo build --release --features feat_os_unix_musl
+    mkdir -p compat-lib && ln -sf /usr/lib/libunwind.so.1 compat-lib/libgcc_s.so
+    COMPAT_LIB="$PWD/compat-lib"; cd coreutils-$PKG_VERSION && RUSTFLAGS="-L native=$COMPAT_LIB" cargo build --release --features feat_os_unix_musl
 
 package:
     mkdir -p "$DESTDIR/usr/bin"
