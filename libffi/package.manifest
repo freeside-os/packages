@@ -1,13 +1,13 @@
 [package]
 name = "libffi"
-version = "3.4.6"
+version = "3.8.2"
 description = "Portable foreign function interface library"
 dependencies = ["musl"]
 group = "base"
 
 [[sources]]
-url = "https://github.com/libffi/libffi/releases/download/v3.4.6/libffi-3.4.6.tar.gz"
-checksum = { algorithm = "sha256", value = "b0dea9df23c863a7a50e825440f3ebffabd65df1497108e5d437747843895a4e" }
+url = "https://github.com/libffi/libffi/releases/download/v3.8.2/libffi-3.8.2.tar.gz"
+checksum = { algorithm = "sha256", value = "a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92" }
 
 [build]
 
