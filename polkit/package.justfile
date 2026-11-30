@@ -1,5 +1,5 @@
 build:
-    tar -xf 127.tar.gz || tar -xf polkit-127.tar.gz || tar -xf "$PKG_VERSION".tar.gz || tar -xf "$PKG_NAME"-"$PKG_VERSION".tar.gz || tar -xf *"$PKG_VERSION".tar.gz
+    tar -xf "$PKG_VERSION".tar.gz || tar -xf "$PKG_NAME"-"$PKG_VERSION".tar.gz || tar -xf *"$PKG_VERSION".tar.gz
     tar -xf duktape-2.7.0.tar.xz
 
     # Compile and install duktape to a local staging directory first so polkit can find it without writing to the host's /usr during build!
