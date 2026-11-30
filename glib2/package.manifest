@@ -1,10 +1,10 @@
 [package]
 name = "glib2"
-version = "2.88.2"
+version = "2.88.4"
 description = "Low level core library"
 group = "system"
 dependencies = ["bash", "musl", "libffi", "util-linux", "zlib", "python3", "elfutils", "gettext", "pkgconf", "ca-certificates"]
 
 [[sources]]
-url = "https://download.gnome.org/sources/glib/2.88/glib-2.88.2.tar.xz"
-checksum = { algorithm = "sha256", value = "cf3f215a640c8a4257f14317586b8f1fdd25a10a93cb4bdda147c0f9ad88e74f" }
+url = "https://download.gnome.org/sources/glib/2.88/glib-2.88.4.tar.xz"
+checksum = { algorithm = "sha256", value = "25fd169f3b2f91fe2391ad297883ce0fcf30c69fc789ffd1c9672d1332b1c5a8" }
