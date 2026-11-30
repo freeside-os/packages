@@ -5,9 +5,9 @@ Nmap is a utility for network exploration and security auditing.
 | Detail | Value |
 | ------ | ----- |
 | Name | nmap |
-| Version | 7.99 |
-| Source URL | https://nmap.org/dist/nmap-7.99.tar.bz2 |
-| Checksum (SHA-256) | df512492ffd108e53a27a06f26d8635bbe89e0e569455dc8ffef058c035d51b2 |
+| Version | 7.993 |
+| Source URL | https://nmap.org/dist/nmap-7.993.tar.bz2 |
+| Checksum (SHA-256) | 270e55f04915bfcecb5db8feb959d4c5ba86a48c094520a4f1c07571e1c79c59 |
 
 ## Upgrade Notes
 
