@@ -1,7 +1,7 @@
 prepare:
     #!/usr/bin/env bash
     set -e
-    tar -xf procps-ng-4.0.6.tar.xz --strip-components=1 || tar -xf download --strip-components=1
+    tar -xf "${PKG_NAME}-${PKG_VERSION}.tar.xz" --strip-components=1 || tar -xf download --strip-components=1
 
 build: prepare
     ./configure \
