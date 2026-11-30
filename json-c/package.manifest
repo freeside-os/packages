@@ -1,6 +1,6 @@
 [package]
 name = "json-c"
-version = "0.19"
+version = "0.19-20260627"
 group = "system"
 description = "A JSON implementation in C"
 dependencies = ["cmake", "ninja"]
