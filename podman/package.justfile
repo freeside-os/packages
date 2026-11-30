@@ -1,6 +1,6 @@
 build:
-    curl -sLO https://go.dev/dl/go1.22.4.linux-amd64.tar.gz
-    tar -xf go1.22.4.linux-amd64.tar.gz
+    curl -sLO https://go.dev/dl/go1.26.11.linux-amd64.tar.gz
+    tar -xf go1.26.11.linux-amd64.tar.gz
     tar -xf v$PKG_VERSION.tar.gz || tar -xf $PKG_VERSION.tar.gz || tar -xf $PKG_NAME-$PKG_VERSION.tar.gz
     cd $PKG_NAME-$PKG_VERSION && PATH="$PWD/../go/bin:$PATH" make BUILDTAGS="containers_image_openpgp exclude_graphdriver_btrfs exclude_graphdriver_devicemapper" binaries
 
