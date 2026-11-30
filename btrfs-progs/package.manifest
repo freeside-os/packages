@@ -1,10 +1,10 @@
 [package]
 name = "btrfs-progs"
-version = "7.0"
+version = "7.3"
 description = "Btrfs filesystem utilities"
 group = "system"
-dependencies = ["musl", "openssl", "util-linux", "zlib", "zstd"]
+dependencies = ["musl", "openssl", "systemd", "util-linux", "zlib", "zstd"]
 
 [[sources]]
-url = "https://mirrors.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v7.0.tar.xz"
-checksum = { algorithm = "sha256", value = "c286d6876cbcd72327a0b417e4cfd280353ec23e37b549fdbcd7800a832d9a99" }
+url = "https://mirrors.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v7.3.tar.xz"
+checksum = { algorithm = "sha256", value = "d37b63403d25fe025704c758e6a3da0979ae50c30c5f02aa78e4410e7b346e3a" }
