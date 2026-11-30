@@ -1,4 +1,5 @@
 build:
+    mkdir -p compat-lib && ln -sf /usr/lib/libunwind.so.1 compat-lib/libgcc_s.so
     tar -xf {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}}.tar.xz
     cd {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}} && \
     cmake -B build -G Ninja \
@@ -6,7 +7,7 @@ build:
         -DCMAKE_INSTALL_SYSCONFDIR=/etc \
         -DCMAKE_BUILD_TYPE=Release \
         -DWITH_DOCS=OFF
-    cd {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}} && cmake --build build
+    COMPAT_LIB="$PWD/compat-lib"; cd {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}} && LIBRARY_PATH="$COMPAT_LIB${LIBRARY_PATH:+:$LIBRARY_PATH}" cmake --build build
 
 package:
     cd {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}} && DESTDIR="{{env_var("DESTDIR")}}" cmake --install build
