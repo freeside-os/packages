@@ -1,5 +1,5 @@
 build:
-    tar -xf v9.1.1000.tar.gz
+    tar -xf v$PKG_VERSION.tar.gz
     cd $PKG_NAME-$PKG_VERSION && ./configure $CONFIGURE_ARGS
     cd $PKG_NAME-$PKG_VERSION && make -j$(nproc)
 
