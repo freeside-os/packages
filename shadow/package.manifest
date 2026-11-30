@@ -1,14 +1,13 @@
 [package]
 name = "shadow"
-version = "0.2.0"
+version = "0.6.0"
 description = "Memory-safe Rust reimplementation of Linux shadow-utils"
-dependencies = ["musl"]
+dependencies = ["musl", "pam"]
 group = "system"
 
 [[sources]]
-url = "https://github.com/uutils/shadow/archive/refs/tags/v0.2.0.tar.gz"
-file = "shadow-0.2.0.tar.gz"
-checksum = { algorithm = "sha256", value = "60fa79149b57775e5ff342e43ffd36048cbe093cf19ba2f2e4364e2a9596fa21" }
+url = "https://github.com/uutils/shadow/archive/refs/tags/0.6.0.tar.gz"
+checksum = { algorithm = "sha256", value = "8f7946cc4ee0709d0946a8f5dea65c4b691b214ee2d5bf5d02822153d13787fc" }
 
 [build]
-dependencies = ["musl", "rust", "make"]
+dependencies = ["musl", "rust", "make", "pam"]

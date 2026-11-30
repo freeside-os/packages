@@ -1,9 +1,10 @@
 build:
-    tar -xf v$PKG_VERSION.tar.gz
-    cd shadow-$PKG_VERSION && cargo build --release
+    tar -xf $PKG_VERSION.tar.gz
+    mkdir -p compat-lib && ln -sf /usr/lib/libunwind.so.1 compat-lib/libgcc_s.so
+    COMPAT_LIB="$PWD/compat-lib"; cd shadow-$PKG_VERSION && RUSTFLAGS="-L native=$COMPAT_LIB -C target-feature=-crt-static" make build
 
 package:
-    cd shadow-$PKG_VERSION && make install DESTDIR="$DESTDIR" PREFIX="/usr" sbindir="/usr/bin" SBINDIR="/usr/bin"
+    COMPAT_LIB="$PWD/compat-lib"; cd shadow-$PKG_VERSION && RUSTFLAGS="-L native=$COMPAT_LIB -C target-feature=-crt-static" make install DESTDIR="$DESTDIR" PREFIX="/usr" BINDIR="/usr/bin" SBINDIR="/usr/bin"
     if [ -d "$DESTDIR/usr/sbin" ]; then \
         mkdir -p "$DESTDIR/usr/bin"; \
         mv "$DESTDIR/usr/sbin"/* "$DESTDIR/usr/bin/"; \
