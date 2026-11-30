@@ -1,13 +1,13 @@
 [package]
 name = "systemd"
-version = "261.1"
+version = "262.2"
 description = "System and Service Manager"
 dependencies = ["musl", "util-linux", "libcap", "musl-utils", "cryptsetup"]
 group = "system"
 
 [[sources]]
-url = "https://github.com/systemd/systemd/archive/refs/tags/v261.1.tar.gz"
-checksum = { algorithm = "sha256", value = "f9b9da1103d1714703503d1746971ccbeeae945663ef3ede3b7348169b5df064" }
+url = "https://github.com/systemd/systemd/archive/refs/tags/v262.2.tar.gz"
+checksum = { algorithm = "sha256", value = "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f" }
 
 [[sources]]
 file = "0004-add-fallback-parse_printf_format-implementation.patch"
