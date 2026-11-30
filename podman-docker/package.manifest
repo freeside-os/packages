@@ -1,13 +1,13 @@
 [package]
 name = "podman-docker"
-version = "5.8.3"
+version = "6.2.1"
 description = "Emulate Docker CLI using Podman"
 dependencies = ["podman", "musl"]
 group = "server"
 
 [[sources]]
-url = "https://github.com/containers/podman/archive/refs/tags/v5.8.3.tar.gz"
-checksum = { algorithm = "sha256", value = "c54a2ec4b4fb5577288992aaa78684397ec3552fb2d1234d910ec50097d05c0f" }
+url = "https://github.com/containers/podman/archive/refs/tags/v6.2.1.tar.gz"
+checksum = { algorithm = "sha256", value = "10a56f6a36c4f7ea19956d7298615a6ff1f46978fc36d31dfe31be14899d10fb" }
 
 [build]
 dependencies = ["musl", "make", "gettext", "sed"]
