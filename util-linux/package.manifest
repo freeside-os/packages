@@ -1,13 +1,13 @@
 [package]
 name = "util-linux"
-version = "2.40.1"
+version = "2.42.4"
 description = "Miscellaneous system utilities for Linux"
 dependencies = ["musl"]
 group = "system"
 
 [[sources]]
-url = "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.40/util-linux-2.40.1.tar.xz"
-checksum = { algorithm = "sha256", value = "59e676aa53ccb44b6c39f0ffe01a8fa274891c91bef1474752fad92461def24f" }
+url = "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz"
+checksum = { algorithm = "sha256", value = "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec" }
 
 [build]
 dependencies = ["musl"]
