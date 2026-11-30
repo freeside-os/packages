@@ -5,8 +5,8 @@ build:
     tar xf popt-1.19.tar.gz
     cd popt-1.19 && ./configure --prefix=$PWD/../sysroot --libdir=$PWD/../sysroot/lib --enable-static --disable-shared && make install DESTDIR=""
     
-    tar xf cryptsetup-2.8.6.tar.xz
-    cd cryptsetup-2.8.6 && \
+    tar xf "$PKG_NAME-$PKG_VERSION.tar.xz"
+    cd "$PKG_NAME-$PKG_VERSION" && \
     CFLAGS="-I$PWD/../sysroot/include -O2 -g" \
     LDFLAGS="-L$PWD/../sysroot/lib" \
     PKG_CONFIG_PATH="$PWD/../sysroot/lib/pkgconfig" \
@@ -20,13 +20,13 @@ build:
       --enable-shared \
       --enable-static \
       --disable-asciidoc || { cat config.log; exit 1; }
-    cd cryptsetup-2.8.6 && make
+    cd "$PKG_NAME-$PKG_VERSION" && make
 
 package:
-    cd cryptsetup-2.8.6 && make DESTDIR="$DESTDIR" install
+    cd "$PKG_NAME-$PKG_VERSION" && make DESTDIR="$DESTDIR" install
 
     # install docs
-    cd cryptsetup-2.8.6 && install -D -m0644 -t "$DESTDIR"/usr/share/doc/$PKG_NAME/ FAQ.md docs/{Keyring,LUKS2-locking}.txt
+    cd "$PKG_NAME-$PKG_VERSION" && install -D -m0644 -t "$DESTDIR"/usr/share/doc/$PKG_NAME/ FAQ.md docs/{Keyring,LUKS2-locking}.txt
 
     # Enforce strict permissions
     find "$DESTDIR" -type d -exec chmod 755 {} +
