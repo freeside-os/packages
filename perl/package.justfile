@@ -2,6 +2,7 @@ build:
     tar -xf $PKG_NAME-$PKG_VERSION.tar.xz
     cd $PKG_NAME-$PKG_VERSION && ./Configure \
         -des \
+        -Dusedevel \
         -Dprefix=/usr \
         -Dvendorprefix=/usr \
         -Dprivlib=/usr/lib/perl5/core_perl \
