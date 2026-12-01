@@ -5,14 +5,14 @@ build:
       --sbindir=/usr/bin \
       --libdir=/usr/lib \
       --libexecdir=/usr/lib \
-      -Dlogind=enabled \
+      -Dlogind=disabled \
       -Deconf=disabled \
       -Dselinux=disabled \
       -Delogind=disabled \
       -Dpam_userdb=disabled \
       -Dpwaccess=disabled \
       -Dnis=disabled \
-      -Dvendordir=''
+      -Dvendordir=/usr/lib/pam.d
     meson compile -C Linux-PAM-{{env_var("PKG_VERSION")}}/build
 
 package:
@@ -26,6 +26,3 @@ package:
     # strict directory and executable permissions compliance
     find "{{env_var("DESTDIR")}}" -type d -exec chmod 755 {} +
     find "{{env_var("DESTDIR")}}" -type f -perm -111 -exec chmod 755 {} +
-
-    # set unix_chkpwd setuid dynamically after general executable permissions reset
-    find "{{env_var("DESTDIR")}}" -name unix_chkpwd -exec chmod 4755 {} +
