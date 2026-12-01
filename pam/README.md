@@ -14,4 +14,6 @@ Maintainer reference documentation for package version upgrades and security upd
 <!-- Wintermute or maintainers will add valuable upgrade notes below -->
 - Removed invalid Meson option `-Ddoc=disabled`.
 - Dropped external `pam.tmpfiles` source; the tmpfiles configuration is now dynamically generated via `echo` inside `package.justfile`.
-- Implemented strict directory and executable permissions compliance in `package.justfile`, ensuring that setuid (`4755`) on `unix_chkpwd` is applied dynamically after globally setting permissions to `755`.
+- Implemented strict directory and executable permissions compliance in `package.justfile`, keeping all binaries `0755` (SUID-free, no `4755` on `unix_chkpwd`).
+- Set `-Dlogind=disabled` to break the `pam -> systemd` dependency edge.
+- Set `-Dvendordir=/usr/lib/pam.d` to enable the `/usr/lib/pam.d` vendor directory.

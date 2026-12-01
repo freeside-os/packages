@@ -104,7 +104,9 @@ build: prepare
         -Dhomed=disabled \
         -Dman=disabled \
         -Dmode=release \
-        -Dpamconfdir=no \
+        -Dpam=enabled \
+        -Dpamconfdir=/usr/lib/pam.d \
+        -Dpamlibdir=/usr/lib/security \
         -Ddev-kvm-mode=0660 \
         -Dnobody-group=nogroup \
         -Dsysupdate=disabled \
