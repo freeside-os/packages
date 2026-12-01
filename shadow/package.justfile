@@ -14,3 +14,4 @@ package:
     if [ -d "$DESTDIR/usr/bin" ]; then \
         find "$DESTDIR/usr/bin" -type f -exec chmod 755 {} +; \
     fi
+    install -Dm644 login.pam "$DESTDIR/usr/lib/pam.d/login"

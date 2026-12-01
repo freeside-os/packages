@@ -2,20 +2,16 @@
 name = "util-linux"
 version = "2.42.4"
 description = "Miscellaneous system utilities for Linux"
-dependencies = ["musl", "pam", "pambase"]
+dependencies = ["musl", "pam"]
 group = "system"
 
 [[sources]]
 url = "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz"
 checksum = { algorithm = "sha256", value = "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec" }
 
-[[sources]]
-file = "login.pam"
-checksum = { algorithm = "sha256", value = "e4e35bdd30dd4170bd3ba2ed1641da2124feefb40ddb2a56dbdbb4d91470a75a" }
-
 [build]
 dependencies = ["musl", "pam", "pkgconf"]
 
 [build.environment]
-CONFIGURE_ARGS = "--prefix=/usr --disable-static --disable-bash-completion --disable-use-tty-group --disable-makeinstall-chown --disable-makeinstall-setuid --disable-liblastlog2 --sbindir=/usr/bin --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --enable-login --disable-su --disable-chfn-chsh"
+CONFIGURE_ARGS = "--prefix=/usr --disable-static --disable-bash-completion --disable-use-tty-group --disable-makeinstall-chown --disable-makeinstall-setuid --disable-liblastlog2 --sbindir=/usr/bin --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-login --disable-su --disable-chfn-chsh"
 LDFLAGS = "-Wl,--undefined-version"
