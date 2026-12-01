@@ -10,7 +10,7 @@ url = "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tar.xz"
 checksum = { algorithm = "sha256", value = "8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de" }
 
 [build]
+dependencies = ["musl", "zlib", "openssl", "bzip2", "xz"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sbindir=/usr/bin --libdir=/usr/lib --enable-shared --with-ensurepip=yes --with-openssl=/usr ac_cv_header_libintl_h=no ac_cv_lib_intl_textdomain=no"
-dependencies = ["musl", "zlib", "openssl", "bzip2", "xz"]
