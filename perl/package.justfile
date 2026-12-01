@@ -3,6 +3,7 @@ build:
     cd $PKG_NAME-$PKG_VERSION && ./Configure \
         -des \
         -Dusedevel \
+        -Uversiononly \
         -Dprefix=/usr \
         -Dvendorprefix=/usr \
         -Dprivlib=/usr/lib/perl5/core_perl \
