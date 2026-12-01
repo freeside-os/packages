@@ -10,7 +10,7 @@ url = "https://curl.se/download/curl-8.23.0.tar.xz"
 checksum = { algorithm = "sha256", value = "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5" }
 
 [build]
+dependencies = ["musl", "openssl"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --with-openssl --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt --without-libpsl"
-dependencies = ["musl", "openssl"]
