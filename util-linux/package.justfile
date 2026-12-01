@@ -18,7 +18,6 @@ build: prepare
 # Package: Mirror target files securely inside the un-merged /usr tree under DESTDIR
 package destdir=env_var("DESTDIR"):
     make DESTDIR="{{destdir}}" install
-    install -Dm644 login.pam "{{destdir}}/usr/lib/pam.d/login"
     # Enforce Un-Merged /usr compliance post-install
     if [ -d "{{destdir}}/bin" ]; then mv "{{destdir}}/bin/"* "{{destdir}}/usr/bin/" && rmdir "{{destdir}}/bin"; fi
     if [ -d "{{destdir}}/sbin" ]; then mv "{{destdir}}/sbin/"* "{{destdir}}/usr/bin/" && rmdir "{{destdir}}/sbin"; fi
