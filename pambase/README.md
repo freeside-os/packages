@@ -6,12 +6,12 @@ Maintainer reference documentation for package version upgrades and security upd
 | :--- | :--- |
 | **Package Name** | pambase |
 | **Version** | 20260616-1 |
-| **Upstream Reference** | https://gitlab.archlinux.org/archlinux/packaging/packages/pambase |
-| **Source URL** | https://gitlab.archlinux.org/archlinux/packaging/packages/pambase/-/raw/20260616-1/system-auth<br>https://gitlab.archlinux.org/archlinux/packaging/packages/pambase/-/raw/20260616-1/system-login<br>https://gitlab.archlinux.org/archlinux/packaging/packages/pambase/-/raw/20260616-1/other<br>https://gitlab.archlinux.org/archlinux/packaging/packages/pambase/-/raw/20260616-1/system-local-login<br>https://gitlab.archlinux.org/archlinux/packaging/packages/pambase/-/raw/20260616-1/system-remote-login<br>https://gitlab.archlinux.org/archlinux/packaging/packages/pambase/-/raw/20260616-1/system-services |
-| **Source Checksum (SHA256)** | 2bb19ead55a7b9014d107eec63cc015426c39d93ddc8af3322649ff5f8b45d5b<br>7272120f0ee937cbe6ba0a6e748ea234ab6799e1e2966c83ee85f97d9f254fd9<br>d5ed59ec2157c19c87964a162f7ca84d53c19fb2bd68d3fbc1671ba8d906346f<br>005736b9bd650ff5e5d82a7e288853776d5bb8c90185d5774c07231c1e1c64a9<br>005736b9bd650ff5e5d82a7e288853776d5bb8c90185d5774c07231c1e1c64a9<br>6eb1acdd3fa9f71a7f93fbd529be57ea65bcafc6e3a98a06af4d88013fc6a567 |
+| **Upstream Reference** | Freeside OS (local PAM configs) |
+| **Source URL** | `system-auth`, `system-login`, `other`, `system-local-login`, `system-remote-login`, `system-services` |
+| **Source Checksum (SHA256)** | `9c19199617b752bb086d1f4f161e86aa636299fe26c5dfeb189852b2b25f8f56`<br>`0f06cbc63a4b95fd3f863561e2ff193f231d749f69ce23c57393234dbca6edfd`<br>`9a4fc88e659f8167b557bcad3d88c38c6f2219dd453d16e8cc4f6ceb6e7c87a2`<br>`005736b9bd650ff5e5d82a7e288853776d5bb8c90185d5774c07231c1e1c64a9`<br>`005736b9bd650ff5e5d82a7e288853776d5bb8c90185d5774c07231c1e1c64a9`<br>`1cb5b3ab255b16f839486e35667776c985e0fac31b58e348a71ebd7ce4156e05` |
 
 ## Upgrade Notes
 <!-- Wintermute or maintainers will add valuable upgrade notes below -->
 - Resolved dependency cycle (`pambase -> pam -> pambase`) by removing explicit `pam` dependency.
 - Fixed `package.justfile` to include an empty `build:` target.
-- Package successfully compiled and installed base configuration files into `/etc/pam.d/`.
+- Switched to Freeside-native local PAM configuration files (Linux-PAM 1.7.3 + musl + systemd with `pam_systemd.so`, without `pam_systemd_home.so`) installed into `/usr/lib/pam.d/` so configs survive the stateless `/etc` overlay.
