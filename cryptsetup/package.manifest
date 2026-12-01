@@ -8,3 +8,7 @@ dependencies = ["musl", "openssl", "util-linux", "json-c", "lvm2"]
 [[sources]]
 url = "https://www.kernel.org/pub/linux/utils/cryptsetup/v2.8/cryptsetup-2.8.9.tar.xz"
 checksum = { algorithm = "sha256", value = "8667085a4f59174928948b501b4a2a68f7f1cce1cfe46170b8f40fa6534742b3" }
+
+[[sources]]
+url = "https://ftp.osuosl.org/pub/blfs/conglomeration/popt/popt-1.19.tar.gz"
+checksum = { algorithm = "sha256", value = "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9" }

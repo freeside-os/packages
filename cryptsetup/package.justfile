@@ -1,7 +1,6 @@
 build:
     mkdir -p sysroot/lib sysroot/include sysroot/lib/pkgconfig
-    
-    curl -LO https://ftp.osuosl.org/pub/blfs/conglomeration/popt/popt-1.19.tar.gz
+
     tar xf popt-1.19.tar.gz
     cd popt-1.19 && ./configure --prefix=$PWD/../sysroot --libdir=$PWD/../sysroot/lib --enable-static --disable-shared && make install DESTDIR=""
     

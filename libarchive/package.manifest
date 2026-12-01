@@ -2,7 +2,7 @@
 name = "libarchive"
 version = "3.8.11"
 description = "Multi-format archive and compression library"
-dependencies = ["musl", "zlib"]
+dependencies = ["musl", "zlib", "openssl"]
 group = "system"
 
 [[sources]]
@@ -13,4 +13,4 @@ checksum = { algorithm = "sha256", value = "900fe9fc7237c2b04f090f3c3648de8fe597
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sbindir=/usr/bin --libdir=/usr/lib --disable-static"
-dependencies = ["musl", "zlib"]
+dependencies = ["musl", "zlib", "openssl"]
