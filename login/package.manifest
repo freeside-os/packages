@@ -1,0 +1,20 @@
+[package]
+name = "login"
+version = "2.42.4"
+description = "Console login utility (util-linux)"
+group = "system"
+dependencies = ["musl", "pam", "pambase"]
+
+[[sources]]
+url = "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz"
+checksum = { algorithm = "sha256", value = "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec" }
+
+[[sources]]
+file = "login.pam"
+checksum = { algorithm = "sha256", value = "e4e35bdd30dd4170bd3ba2ed1641da2124feefb40ddb2a56dbdbb4d91470a75a" }
+
+[build]
+dependencies = ["musl", "pam", "pkgconf"]
+
+[build.environment]
+LDFLAGS = "-Wl,--undefined-version"
