@@ -2,7 +2,7 @@
 name = "rsync"
 version = "3.5.2"
 description = "A fast, versatile, remote (and local) file-copying tool"
-dependencies = ["musl", "zlib"]
+dependencies = ["musl", "zlib", "openssl"]
 group = "base"
 
 [[sources]]
@@ -13,4 +13,4 @@ checksum = { algorithm = "sha256", value = "a10d591825251e070f74c98df3daad195def
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --disable-xxhash --disable-zstd --disable-lz4 --disable-idn"
-dependencies = ["musl", "zlib", "make"]
+dependencies = ["musl", "zlib", "openssl", "make"]
