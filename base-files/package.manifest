@@ -7,15 +7,23 @@ group = "base"
 
 [[sources]]
 file = "base-files-1.1.0.tar.gz"
-checksum = { algorithm = "sha256", value = "fa10e2a168c1c3b75ebad8b737dd87b5c785b907b3ece557a5d34bd0eab1255f" }
+checksum = { algorithm = "sha256", value = "03f4545df8c01900df181080284808aa27ee95e3d9d9a07dae97847b34213334" }
 
 [[sources]]
 file = "base-files.conf"
 checksum = { algorithm = "sha256", value = "00b55e9acda5879021406ac5b9d86830f18e0521993f54431f658c37a90c15c7" }
 
 [[sources]]
+file = "var.mount"
+checksum = { algorithm = "sha256", value = "1594791c080caaa5696ab95d540193ab55765ca2dc72a8f0eee30fec5d6bfeb6" }
+
+[[sources]]
+file = "home.mount"
+checksum = { algorithm = "sha256", value = "c7296c7d361c3b2d8f0025dd96ab0b87bdc8ae28f5c916915608bc7134dca9ff" }
+
+[[sources]]
 file = "etc.mount"
-checksum = { algorithm = "sha256", value = "c548b6f35a37d8df161fe4ae6b7323c9759d1615c27187677e09b02c8138b903" }
+checksum = { algorithm = "sha256", value = "27d06d3b166f14c89b3d34d7d0545223fa0f2c865c45441a7f1043d01a8f1ccf" }
 
 [[sources]]
 file = "os-release"

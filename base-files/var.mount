@@ -1,0 +1,13 @@
+[Unit]
+Description=Mount Persistent @var Subvolume
+DefaultDependencies=no
+Before=local-fs.target
+
+[Mount]
+What=/dev/disk/by-label/freeside_system
+Where=/var
+Type=btrfs
+Options=subvol=@var,compress=zstd:3
+
+[Install]
+WantedBy=local-fs.target

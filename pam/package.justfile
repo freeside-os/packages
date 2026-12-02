@@ -2,6 +2,7 @@ build:
     tar -xf Linux-PAM-{{env_var("PKG_VERSION")}}.tar.xz
     cd Linux-PAM-{{env_var("PKG_VERSION")}} && meson setup build \
       --prefix=/usr \
+      --sysconfdir=/etc \
       --sbindir=/usr/bin \
       --libdir=/usr/lib \
       --libexecdir=/usr/lib \
@@ -12,7 +13,7 @@ build:
       -Dpam_userdb=disabled \
       -Dpwaccess=disabled \
       -Dnis=disabled \
-      -Dvendordir=/usr/lib/pam.d
+      -Dvendordir=/usr/lib
     meson compile -C Linux-PAM-{{env_var("PKG_VERSION")}}/build
 
 package:
