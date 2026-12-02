@@ -55,6 +55,7 @@ systemd-oom:x:196:
 systemd-journal-remote:x:197:
 systemd-journal-upload:x:198:
 nobody:x:65534:
+nogroup:x:65534:
 EOF
 
 # 3. usr/share/freeside/etc/shadow
@@ -78,6 +79,10 @@ cat > "${ETC_DIR}/shells" << 'EOF'
 /bin/bash
 /usr/bin/sh
 /usr/bin/bash
+/bin/fish
+/usr/bin/fish
+/bin/zsh
+/usr/bin/zsh
 EOF
 
 # 5. usr/share/freeside/etc/hosts
@@ -109,6 +114,8 @@ CHECKSUM=$(sha256sum base-files-1.1.0.tar.gz | awk '{print $1}')
 echo "Tarball checksum: ${CHECKSUM}"
 
 BASE_FILES_CONF_SUM=$(sha256sum base-files.conf | awk '{print $1}')
+VAR_MOUNT_SUM=$(sha256sum var.mount | awk '{print $1}')
+HOME_MOUNT_SUM=$(sha256sum home.mount | awk '{print $1}')
 ETC_MOUNT_SUM=$(sha256sum etc.mount | awk '{print $1}')
 OS_RELEASE_SUM=$(sha256sum os-release | awk '{print $1}')
 
@@ -128,6 +135,14 @@ checksum = { algorithm = "sha256", value = "${CHECKSUM}" }
 [[sources]]
 file = "base-files.conf"
 checksum = { algorithm = "sha256", value = "${BASE_FILES_CONF_SUM}" }
+
+[[sources]]
+file = "var.mount"
+checksum = { algorithm = "sha256", value = "${VAR_MOUNT_SUM}" }
+
+[[sources]]
+file = "home.mount"
+checksum = { algorithm = "sha256", value = "${HOME_MOUNT_SUM}" }
 
 [[sources]]
 file = "etc.mount"
