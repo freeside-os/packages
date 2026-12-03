@@ -57,10 +57,11 @@ package:
 			fi
 		done
 	fi
-	# libgcc_s.so.1 compatibility symlink — binaries linked with -lgcc_s find libunwind instead.
+	# libgcc_s.so / libgcc_s.so.1 compatibility symlinks — binaries linked with -lgcc_s find libunwind instead.
 	# libunwind provides the same unwinding functionality for an all-LLVM toolchain.
 	if [ -f "$DESTDIR/usr/lib/libunwind.so.1" ] || [ -L "$DESTDIR/usr/lib/libunwind.so.1" ]; then
 		ln -sf libunwind.so.1 "$DESTDIR/usr/lib/libgcc_s.so.1"
+		ln -sf libunwind.so.1 "$DESTDIR/usr/lib/libgcc_s.so"
 	fi
 	find "$DESTDIR" -type d -exec chmod 755 {} +
 	if [ -d "$DESTDIR/usr/bin" ]; then find "$DESTDIR/usr/bin" -type f -exec chmod 755 {} +; fi

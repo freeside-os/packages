@@ -30,3 +30,6 @@ dependencies = [
     "systemd",
     "libexpat"
 ]
+
+[build.environment]
+CFLAGS = "-Wno-incompatible-pointer-types"

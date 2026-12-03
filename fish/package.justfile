@@ -1,6 +1,7 @@
 build:
     mkdir -p compat-lib && ln -sf /usr/lib/libunwind.so.1 compat-lib/libgcc_s.so
     tar -xf {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}}.tar.xz
+    sed -i 's/install(SCRIPT CODE/install(CODE/g' {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}}/cmake/Install.cmake
     cd {{env_var("PKG_NAME")}}-{{env_var("PKG_VERSION")}} && \
     cmake -B build -G Ninja \
         -DCMAKE_INSTALL_PREFIX=/usr \

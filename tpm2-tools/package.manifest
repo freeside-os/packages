@@ -8,3 +8,6 @@ dependencies = ["tpm2-tss", "curl", "openssl", "json-c"]
 [[sources]]
 url = "https://github.com/tpm2-software/tpm2-tools/releases/download/5.8/tpm2-tools-5.8.tar.gz"
 checksum = { algorithm = "sha256", value = "1cb73185cae814b4e15c7c2d0b22642d640faf48775f4156a1fd92edf84bef73" }
+
+[build.environment]
+CFLAGS = "-include openssl/err.h -Wno-deprecated-declarations"
