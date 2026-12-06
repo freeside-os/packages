@@ -1,6 +1,6 @@
 [package]
 name = "freeside-units"
-version = "1.0.0"
+version = "1.1.0"
 description = "Freeside OS system-level systemd units"
 dependencies = ["base-files"]
 group = "system"
@@ -12,6 +12,14 @@ checksum = { algorithm = "sha256", value = "c7296c7d361c3b2d8f0025dd96ab0b87bdc8
 [[sources]]
 file = "10-freeside-firstboot.conf"
 checksum = { algorithm = "sha256", value = "73faadfe74441697631a8cc6b29171c4a74936886356d4ac742bd072d9857821" }
+
+[[sources]]
+file = "89-ethernet.network"
+checksum = { algorithm = "sha256", value = "52ae6fd89fc0c59abf8db7ab84abb06cb93425f585050fd1305531a4ea34013d" }
+
+[[sources]]
+file = "10-wait-online-any.conf"
+checksum = { algorithm = "sha256", value = "0b444cfa1c265c1c91e7d984139fa09c8108453b583eae69ad790ff8899ceee5" }
 
 [build]
 dependencies = []

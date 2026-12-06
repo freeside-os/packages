@@ -1,0 +1,20 @@
+# Freeside OS default Ethernet configuration
+# Enables DHCPv4, DHCPv6, and IPv6 Router Advertisements on all physical
+# Ethernet interfaces (excluding virtual links such as veth, bridge, tun/tap).
+# Local overrides can be placed in /etc/systemd/network/.
+
+[Match]
+Type=ether
+Kind=!*
+
+[Network]
+DHCP=yes
+IPv6AcceptRA=yes
+
+[DHCPv4]
+RouteMetric=100
+UseDNS=yes
+UseNTP=yes
+
+[IPv6AcceptRA]
+RouteMetric=100
