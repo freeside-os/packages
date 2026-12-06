@@ -1,0 +1,90 @@
+name: Validate Packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout packages
+        uses: actions/checkout@v4
+        with:
+          path: packages
+          fetch-depth: 0
+
+      - name: Checkout fstools
+        uses: actions/checkout@v4
+        with:
+          repository: freeside-os/fstools
+          path: fstools
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: fstools/pyproject.toml
+
+      - name: Install just
+        uses: extractions/setup-just@v2
+
+      - name: Install fstools
+        run: uv sync --directory fstools --no-dev
+
+      - name: Verify all package manifests and structure
+        env:
+          FSTOOLS_PACKAGES_DIR: ${{ github.workspace }}/packages
+        run: uv run --directory fstools fstools pkg verify --all
+
+      - name: Verify dependency graph resolution for all active groups
+        env:
+          FSTOOLS_PACKAGES_DIR: ${{ github.workspace }}/packages
+        run: |
+          set -euo pipefail
+          groups=$(uv run --directory fstools fstools pkg list --groups)
+          for group in $groups; do
+            echo "Resolving group: $group"
+            uv run --directory fstools fstools pkg resolve --group "$group" >/dev/null
+          done
+
+      - name: Detect changed packages
+        id: changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            diff_range="${{ github.event.pull_request.base.sha }}...${{ github.sha }}"
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            diff_range="${{ github.event.before }}..${{ github.sha }}"
+          elif git -C packages rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            diff_range="HEAD~1..HEAD"
+          else
+            diff_range=""
+          fi
+
+          pkgs=""
+          if [ -n "$diff_range" ]; then
+            changed_dirs=$(git -C packages diff --name-only "$diff_range" | cut -d/ -f1 | sort -u)
+            for dir in $changed_dirs; do
+              if [[ "$dir" != .* ]] && [ -f "packages/$dir/package.manifest" ]; then
+                pkgs="$pkgs $dir"
+              fi
+            done
+          fi
+          pkgs="${pkgs# }"
+          echo "Changed packages: ${pkgs:-<none>}"
+          echo "packages=$pkgs" >> "$GITHUB_OUTPUT"
+
+      - name: Run strict static validation on changed packages
+        if: steps.changed.outputs.packages != ''
+        run: |
+          python3 packages/.github/scripts/validate_packages.py \
+            --packages-dir packages \
+            --require-just \
+            --packages ${{ steps.changed.outputs.packages }}
