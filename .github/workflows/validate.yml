@@ -40,7 +40,16 @@ jobs:
       - name: Verify all package manifests and structure
         env:
           FSTOOLS_PACKAGES_DIR: ${{ github.workspace }}/packages
-        run: uv run --directory fstools fstools pkg verify --all
+        run: |
+          set -euo pipefail
+          # fstools/fstools is a gitignored generated zipapp binary; stub it for static manifest verification
+          created_stub=0
+          if [ ! -f packages/fstools/fstools ]; then
+            touch packages/fstools/fstools
+            created_stub=1
+          fi
+          trap 'if [ "$created_stub" -eq 1 ]; then rm -f packages/fstools/fstools; fi' EXIT
+          uv run --directory fstools fstools pkg verify --all
 
       - name: Verify dependency graph resolution for all active groups
         env:
