@@ -6,16 +6,12 @@ dependencies = ["base-files"]
 group = "system"
 
 [[sources]]
-file = "var.mount"
-checksum = { algorithm = "sha256", value = "1594791c080caaa5696ab95d540193ab55765ca2dc72a8f0eee30fec5d6bfeb6" }
-
-[[sources]]
 file = "home.mount"
 checksum = { algorithm = "sha256", value = "c7296c7d361c3b2d8f0025dd96ab0b87bdc8ae28f5c916915608bc7134dca9ff" }
 
 [[sources]]
-file = "etc.mount"
-checksum = { algorithm = "sha256", value = "27d06d3b166f14c89b3d34d7d0545223fa0f2c865c45441a7f1043d01a8f1ccf" }
+file = "10-freeside-firstboot.conf"
+checksum = { algorithm = "sha256", value = "73faadfe74441697631a8cc6b29171c4a74936886356d4ac742bd072d9857821" }
 
 [build]
 dependencies = []

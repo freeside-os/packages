@@ -32,6 +32,9 @@ prepare:
     # Fix missing_prctl.h struct redeclaration with musl sys/prctl.h
     sed -i 's|#include <linux/prctl.h>|#define prctl_mm_map __kernel_prctl_mm_map\n#include <linux/prctl.h>\n#undef prctl_mm_map|' src/basic/missing_prctl.h || true
 
+    # Enable dlopen("libcrypt.so.2") on musl (upstream guards it with #ifdef __GLIBC__)
+    sed -i 's/^#ifdef __GLIBC__$/#if 1/' src/shared/libcrypt-util.c || true
+
     # Add missing gnu/libc-version.h for musl
     mkdir -p src/include/override/gnu
     cat << 'EOF' > src/include/override/gnu/libc-version.h

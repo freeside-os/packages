@@ -2,7 +2,7 @@
 name = "systemd"
 version = "262.2"
 description = "System and Service Manager"
-dependencies = ["musl", "util-linux", "libcap", "musl-utils", "cryptsetup", "pam"]
+dependencies = ["musl", "util-linux", "libcap", "musl-utils", "cryptsetup", "pam", "libxcrypt"]
 group = "system"
 
 [[sources]]
@@ -27,6 +27,7 @@ dependencies = [
     "musl-utils",
     "cryptsetup",
     "pam",
+    "libxcrypt",
     "meson",
     "ninja",
     "pkgconf",

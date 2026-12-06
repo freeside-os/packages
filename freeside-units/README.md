@@ -7,4 +7,4 @@ System-level systemd units for Freeside OS (installed on the real rootfs, exclud
 | **Package Name** | freeside-units |
 | **Version** | 1.0.0 |
 | **Group** | system |
-| **Units** | `var.mount`, `home.mount`, `etc.mount` |
+| **Units** | `home.mount`, `systemd-firstboot.service.d/10-freeside.conf` |

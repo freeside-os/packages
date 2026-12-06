@@ -10,6 +10,7 @@ package:
         mv "$DESTDIR/usr/sbin"/* "$DESTDIR/usr/bin/"; \
         rmdir "$DESTDIR/usr/sbin"; \
     fi
+    rm -f "$DESTDIR/usr/bin/login"
     find "$DESTDIR" -type d -exec chmod 755 {} +
     if [ -d "$DESTDIR/usr/bin" ]; then \
         find "$DESTDIR/usr/bin" -type f -exec chmod 755 {} +; \

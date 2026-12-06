@@ -13,5 +13,5 @@ checksum = { algorithm = "sha256", value = "fbd62a100ab7bb8746ba0661255c3c48185b
 dependencies = ["musl", "pam", "pkgconf"]
 
 [build.environment]
-CONFIGURE_ARGS = "--prefix=/usr --disable-static --disable-bash-completion --disable-use-tty-group --disable-makeinstall-chown --disable-makeinstall-setuid --disable-liblastlog2 --sbindir=/usr/bin --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-login --disable-su --disable-chfn-chsh"
+CONFIGURE_ARGS = "--prefix=/usr --disable-static --disable-bash-completion --disable-use-tty-group --disable-makeinstall-chown --disable-makeinstall-setuid --disable-liblastlog2 --sbindir=/usr/bin --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --disable-su --disable-chfn-chsh"
 LDFLAGS = "-Wl,--undefined-version"

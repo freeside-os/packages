@@ -4,13 +4,13 @@ version = "1.0.0"
 description = "Stateless generic initramfs CPIO archive for Freeside early-boot"
 group = "linux"
 dependencies = [
-    "systemd", "cryptsetup", "btrfs-progs", "musl", "kmod"
+    "systemd", "cryptsetup", "btrfs-progs", "musl", "kmod", "libxcrypt"
 ]
 
 [build]
 dependencies = [
     "llvm", "make", "libarchive", "gzip", "findutils",
-    "musl", "systemd", "cryptsetup", "btrfs-progs", "util-linux", "kmod", "bash", "fstools"
+    "musl", "systemd", "cryptsetup", "btrfs-progs", "util-linux", "kmod", "bash", "fstools", "libxcrypt"
 ]
 
 
