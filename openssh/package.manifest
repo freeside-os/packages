@@ -1,0 +1,16 @@
+[package]
+name = "openssh"
+version = "10.6p2"
+description = "Portable OpenSSH implementation of the SSH protocol suite"
+dependencies = ["musl", "openssl", "zlib", "pam", "libxcrypt"]
+group = "system"
+
+[[sources]]
+url = "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz"
+checksum = { algorithm = "sha256", value = "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b" }
+
+[build]
+dependencies = ["musl", "openssl", "zlib", "pam", "libxcrypt", "linux-headers", "pkgconf"]
+
+[build.environment]
+CONFIGURE_ARGS = "--prefix=/usr --sbindir=/usr/bin --sysconfdir=/etc/ssh --libexecdir=/usr/libexec/ssh --with-privsep-path=/var/empty --with-privsep-user=sshd --with-pid-dir=/run --with-pam --without-rpath"
