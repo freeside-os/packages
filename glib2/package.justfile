@@ -29,3 +29,6 @@ package:
     if [ -d "{{env_var("DESTDIR")}}/usr/lib" ]; then \
         find "{{env_var("DESTDIR")}}/usr/lib" -name "*.so*" -exec chmod 755 {} + || true; \
     fi
+    install -dm0755 "{{env_var("DESTDIR")}}/usr/lib/freeside/triggers"
+    printf '[trigger]\nname = "glib-compile-schemas"\nwatch = ["usr/share/glib-2.0/schemas/*"]\nexec = ["/usr/bin/glib-compile-schemas", "/usr/share/glib-2.0/schemas"]\n' > "{{env_var("DESTDIR")}}/usr/lib/freeside/triggers/glib-compile-schemas.toml"
+    chmod 644 "{{env_var("DESTDIR")}}/usr/lib/freeside/triggers/glib-compile-schemas.toml"

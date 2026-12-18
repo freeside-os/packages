@@ -15,7 +15,7 @@ checksum = { algorithm = "sha256", value = "88fc79b0403299e2298a05730ac6ebfbda17
 
 [[sources]]
 file = "0005-musl-compat.patch"
-checksum = { algorithm = "sha256", value = "101e88e96d3f175ad4ac72e12682ea41de0fb1c03f2ce0b168966e644887155a" }
+checksum = { algorithm = "sha256", value = "3722eff6bbb6be3e0f382564f37b6983e6c144304498ea1c711335242c497411" }
 
 
 

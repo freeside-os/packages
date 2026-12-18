@@ -7,32 +7,56 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+      - name: Run ruff check on validation scripts
+        run: uvx ruff check .github/scripts
+
   validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout packages
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           path: packages
           fetch-depth: 0
 
       - name: Checkout fstools
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: freeside-os/fstools
           path: fstools
 
       - name: Install uv
         uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version-file: fstools/pyproject.toml
 
       - name: Install just
-        uses: extractions/setup-just@v2
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
 
       - name: Install fstools
         run: uv sync --directory fstools --no-dev
@@ -42,13 +66,15 @@ jobs:
           FSTOOLS_PACKAGES_DIR: ${{ github.workspace }}/packages
         run: |
           set -euo pipefail
-          # fstools/fstools is a gitignored generated zipapp binary; stub it for static manifest verification
-          created_stub=0
-          if [ ! -f packages/fstools/fstools ]; then
-            touch packages/fstools/fstools
-            created_stub=1
-          fi
-          trap 'if [ "$created_stub" -eq 1 ]; then rm -f packages/fstools/fstools; fi' EXIT
+          # Generated zipapp/PEX binaries are gitignored; stub them for static manifest verification
+          stubs=()
+          for bin_path in packages/fstools/fstools packages/freeside-installer/freeside-install; do
+            if [ ! -f "$bin_path" ]; then
+              touch "$bin_path"
+              stubs+=("$bin_path")
+            fi
+          done
+          trap 'if [ "${#stubs[@]}" -gt 0 ]; then rm -f "${stubs[@]}"; fi' EXIT
           uv run --directory fstools fstools pkg verify --all
 
       - name: Verify dependency graph resolution for all active groups
@@ -92,8 +118,12 @@ jobs:
 
       - name: Run strict static validation on changed packages
         if: steps.changed.outputs.packages != ''
+        env:
+          CHANGED_PKGS: ${{ steps.changed.outputs.packages }}
         run: |
+          set -euo pipefail
+          read -r -a pkg_args <<< "$CHANGED_PKGS"
           python3 packages/.github/scripts/validate_packages.py \
             --packages-dir packages \
             --require-just \
-            --packages ${{ steps.changed.outputs.packages }}
+            --packages "${pkg_args[@]}"

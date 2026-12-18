@@ -29,3 +29,7 @@ package:
     ln -sf kmod "{{env_var("DESTDIR")}}/usr/bin/modinfo"
     ln -sf kmod "{{env_var("DESTDIR")}}/usr/bin/modprobe"
     ln -sf kmod "{{env_var("DESTDIR")}}/usr/bin/depmod"
+
+    install -dm0755 "{{env_var("DESTDIR")}}/usr/lib/freeside/triggers"
+    printf '[trigger]\nname = "depmod"\nwatch = ["usr/lib/modules/**"]\nexec = ["/usr/bin/depmod", "-a"]\nfor_each_dir = "usr/lib/modules"\n' > "{{env_var("DESTDIR")}}/usr/lib/freeside/triggers/depmod.toml"
+    chmod 644 "{{env_var("DESTDIR")}}/usr/lib/freeside/triggers/depmod.toml"

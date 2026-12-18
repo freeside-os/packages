@@ -94,6 +94,7 @@ def check_justfile(
         env=env,
         capture_output=True,
         text=True,
+        check=False,
     )
     if proc.returncode != 0:
         stderr = proc.stderr.strip() or proc.stdout.strip()
@@ -114,7 +115,7 @@ def validate_package(
     try:
         with manifest_path.open("rb") as f:
             manifest = tomllib.load(f)
-    except Exception as exc:
+    except (OSError, tomllib.TOMLDecodeError) as exc:
         return [f"Invalid TOML in package.manifest: {exc}"]
 
     version = str(manifest.get("package", {}).get("version", ""))

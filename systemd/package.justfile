@@ -332,3 +332,11 @@ package destdir=env_var("DESTDIR"):
     if [ -d "$DESTDIR/lib" ] && [ -n "$(ls -A "$DESTDIR/lib" 2>/dev/null)" ]; then mkdir -p "$DESTDIR/usr/lib" && cp -a "$DESTDIR/lib/". "$DESTDIR/usr/lib/" && rm -rf "$DESTDIR/lib"; fi
     find "$DESTDIR" -type d -exec chmod 755 {} +
     find "$DESTDIR" -type f \( -name "*.so*" -o -perm -111 \) -exec chmod 755 {} + || true
+    install -dm0755 "$DESTDIR/usr/lib/freeside/triggers"
+    cat << 'EOF' > "$DESTDIR/usr/lib/freeside/triggers/systemd-hwdb.toml"
+    [trigger]
+    name = "systemd-hwdb"
+    watch = ["usr/lib/udev/hwdb.d/*"]
+    exec = ["/usr/bin/systemd-hwdb", "--usr", "update"]
+    EOF
+    chmod 644 "$DESTDIR/usr/lib/freeside/triggers/systemd-hwdb.toml"

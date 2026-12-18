@@ -19,7 +19,7 @@ cat > package.manifest << EOF
 name = "straylight"
 version = "1.0.0"
 description = "Straylight Package Manager CLI"
-dependencies = ["musl", "rust"]
+dependencies = ["musl"]
 group = "system"
 
 [[sources]]
