@@ -12,7 +12,6 @@ import sys
 import tomllib
 from pathlib import Path
 
-
 # Generated PEX/zipapp binaries that are gitignored in this repository
 GITIGNORED_LOCAL_SOURCES = {
     ("fstools", "fstools"),
