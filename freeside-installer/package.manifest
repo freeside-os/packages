@@ -7,7 +7,7 @@ group = "live-image"
 
 [[sources]]
 file = "freeside-install"
-checksum = { algorithm = "sha256", value = "87baaefb1582de038faa34434f4c58221901fcbf27f53d573a858e8c8a4648ce" }
+checksum = { algorithm = "sha256", value = "90d68987619bb1e95a9dc6dc8214bcbfcdc419b25d3f85fc6bf596c6aef10681" }
 
 [[sources]]
 file = "freeside-post-install.service"
