@@ -13,6 +13,13 @@ import tomllib
 from pathlib import Path
 
 
+# Generated PEX/zipapp binaries that are gitignored in this repository
+GITIGNORED_LOCAL_SOURCES = {
+    ("fstools", "fstools"),
+    ("freeside-installer", "freeside-install"),
+}
+
+
 def compute_sha256(path: Path) -> str:
     """Return lowercase SHA256 hex digest for a file."""
     digest = hashlib.sha256()
@@ -31,6 +38,8 @@ def check_local_checksums(pkg_dir: Path, manifest: dict) -> list[str]:
         rel_file = src["file"]
         file_path = pkg_dir / rel_file
         if not file_path.is_file():
+            if (pkg_dir.name, rel_file) in GITIGNORED_LOCAL_SOURCES:
+                continue
             errors.append(f"sources[{idx}]: local file '{rel_file}' is missing.")
             continue
         expected = str(src.get("checksum", {}).get("value", "")).lower()
