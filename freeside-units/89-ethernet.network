@@ -7,6 +7,9 @@
 Type=ether
 Kind=!*
 
+[Link]
+RequiredFamilyForOnline=ipv4
+
 [Network]
 DHCP=yes
 IPv6AcceptRA=yes

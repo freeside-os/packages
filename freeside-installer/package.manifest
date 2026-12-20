@@ -1,17 +1,13 @@
 [package]
 name = "freeside-installer"
 version = "1.0.0"
-description = "Freeside OS Stage 1/2 installer and post-boot hydration service"
+description = "Freeside OS Stage 1 installer"
 dependencies = ["python3", "straylight"]
 group = "live-image"
 
 [[sources]]
 file = "freeside-install"
-checksum = { algorithm = "sha256", value = "90d68987619bb1e95a9dc6dc8214bcbfcdc419b25d3f85fc6bf596c6aef10681" }
-
-[[sources]]
-file = "freeside-post-install.service"
-checksum = { algorithm = "sha256", value = "5a8fc17203d5894dc8014e78edeecc02cf2c5f5b5c19f6df447bc9d9a5e17977" }
+checksum = { algorithm = "sha256", value = "f5c738c5e7c2fa8f4fcec54e2b9af9e1b22ee967a18d5985fc9888e6cdedd549" }
 
 [build]
 dependencies = []

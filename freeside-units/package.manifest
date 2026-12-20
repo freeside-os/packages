@@ -15,7 +15,7 @@ checksum = { algorithm = "sha256", value = "73faadfe74441697631a8cc6b29171c4a749
 
 [[sources]]
 file = "89-ethernet.network"
-checksum = { algorithm = "sha256", value = "52ae6fd89fc0c59abf8db7ab84abb06cb93425f585050fd1305531a4ea34013d" }
+checksum = { algorithm = "sha256", value = "6629331d95ce4f6f5094ba233de6ee01e67368b60bd9aba1ae433fce14acaf99" }
 
 [[sources]]
 file = "10-wait-online-any.conf"

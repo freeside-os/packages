@@ -68,41 +68,41 @@ sudo -E build/straylight build --pkg <package-name>
 
 Successfully compiled packages will generate `.tgz` or target tarball outputs in the workspace build directory.
 
-## Workspace Package Tool (`fspack.py`)
+## Workspace Package Tool (`fstools pkg`)
 
-A unified helper script `fspack.py` is included in this repository to automate dependency resolution, packaging conversion, and container builds.
+Package dependency resolution, packaging conversion, and container builds are handled by the consolidated `fstools pkg` CLI (`just fstools::build` produces `build/fstools`).
 
 ### 1. Convert Arch Linux PKGBUILDs
 To bootstrap a new package from the Arch Linux Packaging system:
 ```bash
-python3 packages/fspack.py convert <pkgname>
+build/fstools pkg convert <pkgname>
 ```
 
 ### 2. Resolve Dependency Order
 To resolve the topologically sorted build order for specific package groups (e.g. `base`, `builder`):
 ```bash
-python3 packages/fspack.py resolve base builder
+build/fstools pkg resolve base builder
 ```
 
 ### 3. Container Sandboxed Builds
 To build a single package or a whole group inside the compilation sandbox container:
 ```bash
 # Build a single package
-sudo python3 packages/fspack.py build --pkg <pkgname>
+sudo build/fstools pkg build --pkg <pkgname>
 
 # Build an entire group of packages in order
-sudo python3 packages/fspack.py build --group base
+sudo build/fstools pkg build --group base
 ```
 
 ### 4. List Groups and Packages
 To view package groups and packages:
 ```bash
 # List all active package groups and the packages in each group
-python3 packages/fspack.py list
+build/fstools pkg list
 
 # List only the names of the active package groups
-python3 packages/fspack.py list --groups
+build/fstools pkg list --groups
 
 # List all packages in a specific package group (e.g., system)
-python3 packages/fspack.py list --group system
+build/fstools pkg list --group system
 ```

@@ -10,7 +10,8 @@ package:
              "$DESTDIR/usr/lib/freeside/keys" \
              "$DESTDIR/usr/lib/systemd/system/sockets.target.wants" \
              "$DESTDIR/usr/lib/systemd/system/multi-user.target.wants" \
-             "$DESTDIR/usr/share/polkit-1/actions"
+             "$DESTDIR/usr/share/polkit-1/actions" \
+             "$DESTDIR/usr/share/polkit-1/rules.d"
     cp "$PKG_NAME/target/release/straylight" "$DESTDIR/usr/bin/straylight"
     cp "$PKG_NAME/target/release/straylightd" "$DESTDIR/usr/libexec/straylightd"
     cp "$PKG_NAME/repos.toml" "$DESTDIR/usr/lib/freeside/repos.toml"
@@ -20,10 +21,12 @@ package:
     ln -sf ../straylightd.socket "$DESTDIR/usr/lib/systemd/system/sockets.target.wants/straylightd.socket"
     ln -sf ../straylight-recover.service "$DESTDIR/usr/lib/systemd/system/multi-user.target.wants/straylight-recover.service"
     cp "$PKG_NAME/polkit/org.freeside.straylight.policy" "$DESTDIR/usr/share/polkit-1/actions/org.freeside.straylight.policy"
+    cp "$PKG_NAME/polkit/10-straylight.rules" "$DESTDIR/usr/share/polkit-1/rules.d/10-straylight.rules"
     find "$DESTDIR" -type d -exec chmod 755 {} +
     chmod 755 "$DESTDIR/usr/bin/straylight" "$DESTDIR/usr/libexec/straylightd"
     chmod 644 "$DESTDIR/usr/lib/freeside/repos.toml" \
               "$DESTDIR/usr/lib/systemd/system/straylightd.socket" \
               "$DESTDIR/usr/lib/systemd/system/straylightd.service" \
               "$DESTDIR/usr/lib/systemd/system/straylight-recover.service" \
-              "$DESTDIR/usr/share/polkit-1/actions/org.freeside.straylight.policy"
+              "$DESTDIR/usr/share/polkit-1/actions/org.freeside.straylight.policy" \
+              "$DESTDIR/usr/share/polkit-1/rules.d/10-straylight.rules"
