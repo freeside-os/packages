@@ -7,7 +7,7 @@ group = "live-image"
 
 [[sources]]
 file = "freeside-install"
-checksum = { algorithm = "sha256", value = "f5c738c5e7c2fa8f4fcec54e2b9af9e1b22ee967a18d5985fc9888e6cdedd549" }
+checksum = { algorithm = "sha256", value = "6292c0d05445c02890b824524720632862f763a92c433d1c2ca571eb1af85d89" }
 
 [build]
 dependencies = []
