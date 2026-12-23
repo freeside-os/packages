@@ -2,7 +2,7 @@
 name = "straylight"
 version = "1.0.0"
 description = "Straylight Package Manager CLI"
-dependencies = ["musl"]
+dependencies = ["musl", "fstools"]
 group = "system"
 
 [[sources]]
