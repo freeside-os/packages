@@ -1,13 +1,13 @@
 [package]
 name = "zsh"
-version = "5.9.2"
+version = "5.9.3"
 description = "A very advanced and programmable command interpreter (shell)"
 dependencies = ["musl", "ncurses", "libcap"]
 group = "system"
 
 [[sources]]
-url = "https://www.zsh.org/pub/zsh-5.9.2.tar.xz"
-checksum = { algorithm = "sha256", value = "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81" }
+url = "https://www.zsh.org/pub/zsh-5.9.3.tar.xz"
+checksum = { algorithm = "sha256", value = "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26" }
 
 [build]
 dependencies = ["musl", "ncurses", "libcap"]
