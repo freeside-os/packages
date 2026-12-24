@@ -2,7 +2,7 @@
 name = "fish"
 version = "4.9.3"
 description = "A smart and user-friendly command line shell"
-group = "server"
+group = "system"
 dependencies = ["cmake", "ninja", "rust", "gettext", "ncurses", "pkgconf"]
 
 [[sources]]

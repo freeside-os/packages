@@ -3,7 +3,7 @@ name = "jq"
 version = "1.8.2"
 description = "Lightweight and flexible command-line JSON processor"
 dependencies = []
-group = "server"
+group = "system"
 
 [[sources]]
 url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz"

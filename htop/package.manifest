@@ -3,7 +3,7 @@ name = "htop"
 version = "3.5.3"
 description = "An interactive process viewer"
 dependencies = ["musl", "ncurses"]
-group = "server"
+group = "system"
 
 [[sources]]
 url = "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz"

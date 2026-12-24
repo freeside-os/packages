@@ -2,7 +2,7 @@
 name = "bmon"
 version = "5.0"
 description = "A portable bandwidth monitor and rate estimator with multiple output modes"
-group = "server"
+group = "system"
 dependencies = ["ncurses", "pkgconf", "bison", "flex"]
 
 [[sources]]

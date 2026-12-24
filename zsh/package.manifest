@@ -3,7 +3,7 @@ name = "zsh"
 version = "5.9.2"
 description = "A very advanced and programmable command interpreter (shell)"
 dependencies = ["musl", "ncurses", "libcap"]
-group = "server"
+group = "system"
 
 [[sources]]
 url = "https://www.zsh.org/pub/zsh-5.9.2.tar.xz"
