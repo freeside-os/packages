@@ -2,6 +2,7 @@
 name = "jq"
 version = "1.8.2"
 description = "Lightweight and flexible command-line JSON processor"
+dependencies = []
 group = "server"
 
 [[sources]]

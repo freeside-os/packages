@@ -2,6 +2,7 @@
 name = "live-initramfs"
 version = "1.0.0"
 description = "Micro initramfs overlay for Freeside Live ISO boot media"
+dependencies = []
 group = "live-image"
 
 [[sources]]
