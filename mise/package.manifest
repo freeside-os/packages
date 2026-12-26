@@ -1,0 +1,21 @@
+[package]
+name = "mise"
+version = "2026.12.19"
+description = "The front-end to your dev env"
+dependencies = ["musl", "openssl", "zstd"]
+group = "extra"
+
+[[sources]]
+url = "https://github.com/jdx/mise/archive/v2026.12.19/mise-2026.12.19.tar.gz"
+checksum = { algorithm = "sha256", value = "6eab6f327c5e3ef0af8266291c7668edd90c7cdd01d492e371472b54f21abf97" }
+
+[build]
+dependencies = ["musl", "openssl", "zstd", "rust", "cmake", "pkgconf"]
+
+[build.environment]
+AWS_LC_SYS_NO_JITTER_ENTROPY = "1"
+CARGO_BUILD_JOBS = "2"
+CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1"
+CARGO_PROFILE_RELEASE_OPT_LEVEL = "2"
+OPENSSL_NO_VENDOR = "true"
+ZSTD_SYS_USE_PKG_CONFIG = "1"
