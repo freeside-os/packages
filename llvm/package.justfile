@@ -51,11 +51,22 @@ package:
 		ln -sf "$REL_PATH" "$DESTDIR/usr/lib/libgcc.a"
 	fi
 	if [ -d "$DESTDIR/usr/lib/x86_64-freeside-linux-musl" ]; then
+		ln -sfn x86_64-freeside-linux-musl "$DESTDIR/usr/lib/x86_64-unknown-linux-musl"
 		for lib in "$DESTDIR/usr/lib/x86_64-freeside-linux-musl"/*.so*; do
 			if [ -e "$lib" ]; then
 				ln -sf "x86_64-freeside-linux-musl/$(basename "$lib")" "$DESTDIR/usr/lib/$(basename "$lib")"
 			fi
 		done
+	fi
+	# Alias x86_64-unknown-linux-musl -> x86_64-freeside-linux-musl so Rust cc/cmake crates
+	# passing --target=x86_64-unknown-linux-musl locate compiler-rt, CRT objects, and libc++ headers.
+	for rt_dir in "$DESTDIR/usr/lib/clang"/*/lib/x86_64-freeside-linux-musl; do
+		if [ -d "$rt_dir" ]; then
+			ln -sfn x86_64-freeside-linux-musl "$(dirname "$rt_dir")/x86_64-unknown-linux-musl"
+		fi
+	done
+	if [ -d "$DESTDIR/usr/include/x86_64-freeside-linux-musl" ]; then
+		ln -sfn x86_64-freeside-linux-musl "$DESTDIR/usr/include/x86_64-unknown-linux-musl"
 	fi
 	# libgcc_s.so / libgcc_s.so.1 compatibility symlinks — binaries linked with -lgcc_s find libunwind instead.
 	# libunwind provides the same unwinding functionality for an all-LLVM toolchain.
