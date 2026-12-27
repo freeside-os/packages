@@ -1,13 +1,13 @@
 [package]
 name = "linux-headers"
-version = "7.3.6"
+version = "7.4"
 description = "Linux kernel headers for userspace development"
 dependencies = []
 group = "base"
 
 [[sources]]
-url = "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.6.tar.xz"
-checksum = { algorithm = "sha256", value = "8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723" }
+url = "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz"
+checksum = { algorithm = "sha256", value = "59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6" }
 
 [build]
 dependencies = ["musl", "sed", "grep", "rsync"]
