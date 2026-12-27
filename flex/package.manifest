@@ -1,19 +1,19 @@
 [package]
 name = "flex"
-version = "2.7.13"
+version = "2.7.26"
 description = "Fast lexical analyzer generator"
 dependencies = ["musl"]
 group = "builder"
 
 [[sources]]
-url = "https://github.com/westes/flex/releases/download/v2.7.13/flex-2.7.13.tar.gz"
-checksum = { algorithm = "sha256", value = "f4bf0b01ab663e38051c66b84418138ed6b8b1f84262d655703f710cc0bfa549" }
+url = "https://github.com/westes/flex/releases/download/v2.7.26/flex-2.7.26.tar.gz"
+checksum = { algorithm = "sha256", value = "418b74589bac73cfedf49730422a8ec6bc20f68ff564e9e65aa9a8873f18f0bc" }
 
 [build]
+dependencies = ["musl", "m4"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --disable-static --disable-nls"
-dependencies = ["musl", "m4"]
 
 [security]
 cpe = "cpe:2.3:a:westes:flex:*:*:*:*:*:*:*:*"
