@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "9d2021f47a4501c667862c9942a92d195369
 
 [build]
 dependencies = ["musl", "ncurses", "systemd", "pkgconf", "gettext", "make"]
+
+[security]
+cpe = "cpe:2.3:a:procps-ng_project:procps-ng:*:*:*:*:*:*:*:*"

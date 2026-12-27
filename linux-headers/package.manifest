@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "8183d475a76a0faffa92d6cd500af421f589
 
 [build]
 dependencies = ["musl", "sed", "grep", "rsync"]
+
+[security]
+skip_audit = true

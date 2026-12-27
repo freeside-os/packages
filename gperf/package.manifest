@@ -15,3 +15,6 @@ dependencies = ["musl"]
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr"
 CXXFLAGS = "-std=gnu++14"
+
+[security]
+cpe = "cpe:2.3:a:gnu:gperf:*:*:*:*:*:*:*:*"

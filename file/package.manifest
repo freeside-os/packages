@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "ed14656883b23a364b4057c05595d93252da
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --disable-static"
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:file_project:file:*:*:*:*:*:*:*:*"

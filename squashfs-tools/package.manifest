@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "547b7b7f4d2e44bf91b6fc554664850c6956
 
 [build]
 dependencies = ["musl", "zlib", "xz", "zstd", "uutils-coreutils"]
+
+[security]
+cpe = "cpe:2.3:a:squashfs-tools_project:squashfs-tools:*:*:*:*:*:*:*:*"

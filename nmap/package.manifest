@@ -11,3 +11,6 @@ dependencies = ["musl", "openssl", "zlib", "linux-headers"]
 [[sources]]
 url = "https://nmap.org/dist/nmap-7.993.tar.bz2"
 checksum = { algorithm = "sha256", value = "270e55f04915bfcecb5db8feb959d4c5ba86a48c094520a4f1c07571e1c79c59" }
+
+[security]
+cpe = "cpe:2.3:a:nmap:nmap:*:*:*:*:*:*:*:*"

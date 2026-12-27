@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "a10d591825251e070f74c98df3daad195def
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --disable-xxhash --disable-zstd --disable-lz4 --disable-idn"
 dependencies = ["musl", "zlib", "openssl", "make"]
+
+[security]
+cpe = "cpe:2.3:a:samba:rsync:*:*:*:*:*:*:*:*"

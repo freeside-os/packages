@@ -9,3 +9,6 @@ dependencies = []
 [[sources]]
 url = "https://github.com/pullmoll/musl-obstack/archive/v1.1.tar.gz"
 checksum = { algorithm = "sha256", value = "52a216613e7d55e8725e43d017bb2d49a4b1ffa1e06da472f03c7f9875df7d0d" }
+
+[security]
+cpe = "cpe:2.3:a:musl-obstack_project:musl-obstack:*:*:*:*:*:*:*:*"

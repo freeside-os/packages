@@ -23,3 +23,6 @@ checksum = { algorithm = "sha256", value = "0b444cfa1c265c1c91e7d984139fa09c8108
 
 [build]
 dependencies = []
+
+[security]
+skip_audit = true

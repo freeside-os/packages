@@ -14,3 +14,6 @@ dependencies = ["musl", "openssl", "zlib", "pam", "libxcrypt", "linux-headers", 
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sbindir=/usr/bin --sysconfdir=/etc/ssh --libexecdir=/usr/libexec/ssh --with-privsep-path=/var/empty --with-privsep-user=sshd --with-pid-dir=/run --with-pam --without-rpath"
+
+[security]
+cpe = "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*"

@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "4e8c9cbf0615f1ce5d56ce02d84ac9c0a3d3
 
 [build]
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:adelielinux:gcompat:*:*:*:*:*:*:*:*"

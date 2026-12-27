@@ -33,3 +33,6 @@ dependencies = [
 
 [build.environment]
 CFLAGS = "-Wno-incompatible-pointer-types"
+
+[security]
+cpe = "cpe:2.3:a:dbus-broker_project:dbus-broker:*:*:*:*:*:*:*:*"

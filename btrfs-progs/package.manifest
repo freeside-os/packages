@@ -8,3 +8,6 @@ dependencies = ["musl", "openssl", "systemd", "util-linux", "zlib", "zstd"]
 [[sources]]
 url = "https://mirrors.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v7.3.tar.xz"
 checksum = { algorithm = "sha256", value = "d37b63403d25fe025704c758e6a3da0979ae50c30c5f02aa78e4410e7b346e3a" }
+
+[security]
+cpe = "cpe:2.3:a:btrfs-progs_project:btrfs-progs:*:*:*:*:*:*:*:*"

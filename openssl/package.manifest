@@ -15,3 +15,6 @@ dependencies = ["musl", "perl"]
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --openssldir=/etc/ssl --libdir=lib shared no-comp"
 CC = "clang"
+
+[security]
+cpe = "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"

@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "1cb73185cae814b4e15c7c2d0b22642d640f
 
 [build.environment]
 CFLAGS = "-include openssl/err.h -Wno-deprecated-declarations"
+
+[security]
+cpe = "cpe:2.3:a:tpm2-tools_project:tpm2-tools:*:*:*:*:*:*:*:*"

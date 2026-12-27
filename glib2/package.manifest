@@ -8,3 +8,6 @@ dependencies = ["bash", "musl", "libffi", "util-linux", "zlib", "python3", "elfu
 [[sources]]
 url = "https://download.gnome.org/sources/glib/2.88/glib-2.88.4.tar.xz"
 checksum = { algorithm = "sha256", value = "25fd169f3b2f91fe2391ad297883ce0fcf30c69fc789ffd1c9672d1332b1c5a8" }
+
+[security]
+cpe = "cpe:2.3:a:gnome:glib:*:*:*:*:*:*:*:*"

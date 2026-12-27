@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "d585fd3b613c66151fc3249e8ed44f77020c
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --syslibdir=/usr/lib"
 dependencies = ["base-files"]
+
+[security]
+cpe = "cpe:2.3:a:musl-libc:musl:*:*:*:*:*:*:*:*"

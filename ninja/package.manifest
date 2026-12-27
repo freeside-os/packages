@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "974d6b2f4eeefa25625d34da3cb36bdcebe7
 
 [build]
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:ninja-build:ninja:*:*:*:*:*:*:*:*"

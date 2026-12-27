@@ -13,3 +13,6 @@ checksum = { algorithm = "sha256", value = "71b8d6e8f5fe81f6c6d0d110e3892251f6ce
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --disable-static"
+
+[security]
+cpe = "cpe:2.3:a:jqlang:jq:*:*:*:*:*:*:*:*"

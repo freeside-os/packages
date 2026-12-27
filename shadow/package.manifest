@@ -15,3 +15,7 @@ checksum = { algorithm = "sha256", value = "e4e35bdd30dd4170bd3ba2ed1641da2124fe
 
 [build]
 dependencies = ["musl", "rust", "make", "pam"]
+
+[security]
+# uutils/shadow (Rust); avoid false positives against C shadow-utils.
+skip_audit = true

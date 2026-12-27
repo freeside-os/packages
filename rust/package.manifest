@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "6eaa7d05e600627ee1e8aadb219cd5ce0534
 
 [build]
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:rust-lang:rust:*:*:*:*:*:*:*:*"

@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "fe5383204467828cd495ee8d1d3c037a7eba
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --enable-shared --with-curses"
 dependencies = ["musl", "ncurses"]
+
+[security]
+cpe = "cpe:2.3:a:gnu:readline:*:*:*:*:*:*:*:*"

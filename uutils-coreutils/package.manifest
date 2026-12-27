@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "5830c023555ea8e98505e8cfb09524d3097f
 
 [build]
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:uutils:coreutils:*:*:*:*:*:*:*:*"

@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "4f11c512053d7bab8d9e9b89bde3575add3e
 
 [build.environment]
 LDFLAGS = "-Wl,--undefined-version"
+
+[security]
+cpe = "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*"

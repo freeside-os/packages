@@ -10,3 +10,6 @@ dependencies = [
 dependencies = [
     "linux-mainline", "llvm", "make"
 ]
+
+[security]
+skip_audit = true

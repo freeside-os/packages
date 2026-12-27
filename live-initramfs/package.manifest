@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "37b28c3e88a616cba9bd35d598cd9c8d8051
 
 [build]
 dependencies = ["python3", "gzip"]
+
+[security]
+skip_audit = true

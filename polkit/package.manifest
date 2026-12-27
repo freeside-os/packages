@@ -15,3 +15,6 @@ checksum = { algorithm = "sha256", value = "6edb06bf1448e49e428f9597a97af6a05d62
 [[sources]]
 url = "https://duktape.org/duktape-2.7.0.tar.xz"
 checksum = { algorithm = "sha256", value = "90f8d2fa8b5567c6899830ddef2c03f3c27960b11aca222fa17aa7ac613c2890" }
+
+[security]
+cpe = "cpe:2.3:a:polkit_project:polkit:*:*:*:*:*:*:*:*"

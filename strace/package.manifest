@@ -14,3 +14,6 @@ dependencies = ["musl", "linux-headers", "elfutils", "pkgconf"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sysconfdir=/etc --localstatedir=/var --sbindir=/usr/bin --libdir=/usr/lib --enable-mpers=no"
+
+[security]
+cpe = "cpe:2.3:a:paul_kranenburg:strace:*:*:*:*:*:*:*:*"

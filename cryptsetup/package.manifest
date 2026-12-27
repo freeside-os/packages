@@ -12,3 +12,6 @@ checksum = { algorithm = "sha256", value = "8667085a4f59174928948b501b4a2a68f7f1
 [[sources]]
 url = "https://ftp.osuosl.org/pub/blfs/conglomeration/popt/popt-1.19.tar.gz"
 checksum = { algorithm = "sha256", value = "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9" }
+
+[security]
+cpe = "cpe:2.3:a:cryptsetup_project:cryptsetup:*:*:*:*:*:*:*:*"

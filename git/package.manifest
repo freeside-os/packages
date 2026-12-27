@@ -14,3 +14,6 @@ dependencies = ["musl", "openssl"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --with-openssl --without-tcltk --without-gettext"
+
+[security]
+cpe = "cpe:2.3:a:git-scm:git:*:*:*:*:*:*:*:*"

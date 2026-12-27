@@ -21,3 +21,6 @@ checksum = { algorithm = "sha256", value = "2a56e1edefa3e68a7c00879496736fdbf62f
 
 [build.environment]
 dependencies = ["ncurses", "pkgconf", "bison", "flex"]
+
+[security]
+cpe = "cpe:2.3:a:jafaral:bmon:*:*:*:*:*:*:*:*"

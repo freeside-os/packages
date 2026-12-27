@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "dd16fb1d67bfab79a72f5e8390735c49e3e8
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --disable-nls"
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:gnu:make:*:*:*:*:*:*:*:*"

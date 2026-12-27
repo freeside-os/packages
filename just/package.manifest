@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "20f876880851f1cc67fc7eb7589c7f7ccaa7
 
 [build]
 dependencies = ["musl"]
+
+[security]
+purl = "pkg:cargo/just"

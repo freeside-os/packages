@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "0d5cd86965f869a26cf64f4b71be7b96f90a
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --with-curses --enable-static-link=no --without-bash-malloc"
 dependencies = ["musl", "ncurses"]
+
+[security]
+cpe = "cpe:2.3:a:gnu:bash:*:*:*:*:*:*:*:*"

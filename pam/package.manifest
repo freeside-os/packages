@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "2ce4765fd49df6693771ef2941f81e33d8ee
 
 [build]
 dependencies = ["flex", "bison", "pkgconf", "libcap", "gettext"]
+
+[security]
+cpe = "cpe:2.3:a:linux-pam:linux-pam:*:*:*:*:*:*:*:*"

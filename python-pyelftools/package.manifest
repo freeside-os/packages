@@ -8,3 +8,6 @@ group = "builder"
 [[sources]]
 url = "https://github.com/eliben/pyelftools/archive/v0.33.tar.gz"
 checksum = { algorithm = "sha256", value = "5507d69b42ac7211e5db57b42f427376b2cf3e3ab9a72b9239f4fc243566869d" }
+
+[security]
+purl = "pkg:pypi/pyelftools"

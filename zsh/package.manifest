@@ -14,3 +14,6 @@ dependencies = ["musl", "ncurses", "libcap"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sbindir=/usr/bin --libdir=/usr/lib --sysconfdir=/etc/zsh --enable-etcdir=/etc/zsh --enable-multibyte --with-tcsetpgrp --enable-cap"
+
+[security]
+cpe = "cpe:2.3:a:zsh:zsh:*:*:*:*:*:*:*:*"

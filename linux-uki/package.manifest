@@ -18,3 +18,6 @@ dependencies = [
 [[sources]]
 file = "cmdline"
 checksum = { algorithm = "sha256", value = "315503c8244ac3e764363202d049630181f96f6451c101ff92b0879d8065c6c5" }
+
+[security]
+skip_audit = true

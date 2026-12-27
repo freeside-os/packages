@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "ec4eced49619165c5a18a66b00a0a501250e
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --enable-shared --disable-static"
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:libffi_project:libffi:*:*:*:*:*:*:*:*"

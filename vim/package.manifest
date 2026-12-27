@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "1470d492751c80c5ee312135602410b59efd
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --with-features=huge --enable-multibyte --disable-gui --without-x --disable-nls --enable-terminal"
 dependencies = ["musl", "ncurses"]
+
+[security]
+cpe = "cpe:2.3:a:vim:vim:*:*:*:*:*:*:*:*"

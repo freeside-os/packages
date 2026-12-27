@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "10a56f6a36c4f7ea19956d7298615a6ff1f4
 
 [build]
 dependencies = ["musl", "make"]
+
+[security]
+cpe = "cpe:2.3:a:podman_project:podman:*:*:*:*:*:*:*:*"

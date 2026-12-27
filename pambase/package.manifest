@@ -28,3 +28,6 @@ checksum = { algorithm = "sha256", value = "005736b9bd650ff5e5d82a7e288853776d5b
 [[sources]]
 file = "system-services"
 checksum = { algorithm = "sha256", value = "1cb5b3ab255b16f839486e35667776c985e0fac31b58e348a71ebd7ce4156e05" }
+
+[security]
+skip_audit = true

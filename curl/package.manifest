@@ -14,3 +14,6 @@ dependencies = ["musl", "openssl"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --with-openssl --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt --without-libpsl"
+
+[security]
+cpe = "cpe:2.3:a:haxx:curl:*:*:*:*:*:*:*:*"

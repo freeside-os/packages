@@ -15,3 +15,6 @@ dependencies = ["musl", "perl", "pkgconf"]
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --libdir=/usr/lib --enable-shared --disable-static --enable-hashes=strong,glibc --enable-obsolete-api=no --disable-failure-tokens"
 LDFLAGS = "-Wl,--undefined-version"
+
+[security]
+cpe = "cpe:2.3:a:besser82:libxcrypt:*:*:*:*:*:*:*:*"

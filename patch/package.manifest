@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "3240c7959c5347c8ed347e3c4201c0337bf4
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr"
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:gnu:patch:*:*:*:*:*:*:*:*"

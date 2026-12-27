@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "e1999132cf7dbce48de7d946b767f3e26ea0
 
 [build]
 dependencies = ["musl", "cmake"]
+
+[security]
+cpe = "cpe:2.3:a:ccache:ccache:*:*:*:*:*:*:*:*"

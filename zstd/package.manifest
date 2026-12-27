@@ -11,3 +11,6 @@ checksum = { algorithm = "sha256", value = "2ba599ae2a257976278e7e71e998433a387b
 
 [build]
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:facebook:zstandard:*:*:*:*:*:*:*:*"

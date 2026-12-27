@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "a8b164386494cb85bb255a415a3f5f80afe7
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sysconfdir=/etc --enable-unicode --enable-cgroup --enable-taskstats"
 dependencies = ["musl", "ncurses", "pkgconf"]
+
+[security]
+cpe = "cpe:2.3:a:htop:htop:*:*:*:*:*:*:*:*"

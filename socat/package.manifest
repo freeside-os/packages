@@ -17,3 +17,6 @@ sources = [
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sbindir=/usr/bin --sysconfdir=/etc --localstatedir=/var"
+
+[security]
+cpe = "cpe:2.3:a:dest-unreach:socat:*:*:*:*:*:*:*:*"

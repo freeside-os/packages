@@ -13,4 +13,5 @@ dependencies = [
     "musl", "systemd", "cryptsetup", "btrfs-progs", "util-linux", "kmod", "bash", "fstools", "libxcrypt"
 ]
 
-
+[security]
+skip_audit = true

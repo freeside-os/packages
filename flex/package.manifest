@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "f4bf0b01ab663e38051c66b84418138ed6b8
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --disable-static --disable-nls"
 dependencies = ["musl", "m4"]
+
+[security]
+cpe = "cpe:2.3:a:westes:flex:*:*:*:*:*:*:*:*"

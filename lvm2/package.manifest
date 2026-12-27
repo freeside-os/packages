@@ -8,3 +8,6 @@ dependencies = ["musl"]
 [[sources]]
 url = "https://mirrors.kernel.org/sourceware/lvm2/LVM2.2.03.44.tgz"
 checksum = { algorithm = "sha256", value = "42f829927d2d459f5733fcdb38a5bf2455a8b84072193092450a9c69d6596eca" }
+
+[security]
+cpe = "cpe:2.3:a:redhat:lvm2:*:*:*:*:*:*:*:*"

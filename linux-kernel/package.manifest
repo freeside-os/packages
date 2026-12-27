@@ -10,3 +10,6 @@ dependencies = [
 dependencies = [
     "linux-mainline"
 ]
+
+[security]
+skip_audit = true

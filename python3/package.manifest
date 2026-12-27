@@ -14,3 +14,6 @@ dependencies = ["musl", "zlib", "openssl", "bzip2", "xz"]
 
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --sbindir=/usr/bin --libdir=/usr/lib --enable-shared --with-ensurepip=yes --with-openssl=/usr ac_cv_header_libintl_h=no ac_cv_lib_intl_textdomain=no"
+
+[security]
+cpe = "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"

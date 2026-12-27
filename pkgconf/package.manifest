@@ -14,3 +14,6 @@ checksum = { algorithm = "sha256", value = "d0cd841bc8e55b9da888106c00dc256d05b7
 [build.environment]
 CONFIGURE_ARGS = "--prefix=/usr --with-pkg-config-dir=/usr/lib/pkgconfig:/usr/share/pkgconfig"
 dependencies = ["musl"]
+
+[security]
+cpe = "cpe:2.3:a:pkgconf:pkgconf:*:*:*:*:*:*:*:*"

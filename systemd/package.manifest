@@ -38,3 +38,6 @@ dependencies = [
     "python-pyelftools",
     "llvm"
 ]
+
+[security]
+cpe = "cpe:2.3:a:systemd_project:systemd:*:*:*:*:*:*:*:*"
