@@ -1,13 +1,13 @@
 [package]
 name = "vim"
-version = "9.2.1439"
+version = "9.2.1600"
 description = "Improved vi-style text editor"
 dependencies = ["musl", "ncurses"]
 group = "system"
 
 [[sources]]
-url = "https://github.com/vim/vim/archive/refs/tags/v9.2.1439.tar.gz"
-checksum = { algorithm = "sha256", value = "1470d492751c80c5ee312135602410b59efda32fda3ccc32acd35f6fbc5383b3" }
+url = "https://github.com/vim/vim/archive/refs/tags/v9.2.1600.tar.gz"
+checksum = { algorithm = "sha256", value = "3a3c61eb631256b2eb20f19a4f5e5b2cf1b835a992e73ca48730908c56d5b7d0" }
 
 [build]
 

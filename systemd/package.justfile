@@ -68,10 +68,12 @@ prepare:
     #include "parse-printf-format.c"
     #include <ucontext.h>
     int getcontext(ucontext_t *ucp);
+    int setcontext(const ucontext_t *ucp);
     void makecontext(ucontext_t *ucp, void (*func)(void), int argc, ...);
     int swapcontext(ucontext_t *oucp, const ucontext_t *ucp);
 
     int getcontext(ucontext_t *ucp) { return -1; }
+    int setcontext(const ucontext_t *ucp) { return -1; }
     void makecontext(ucontext_t *ucp, void (*func)(void), int argc, ...) {}
     int swapcontext(ucontext_t *oucp, const ucontext_t *ucp) { return -1; }
     EOF
@@ -254,6 +256,11 @@ build: prepare
     /* musl 1.2.6 does not provide a close_range() libc wrapper, invoke the kernel syscall directly */
     static inline int close_range(unsigned int first, unsigned int last, unsigned int flags) {
         return syscall(SYS_close_range, first, last, flags);
+    }
+
+    /* musl does not provide an execveat() libc wrapper, invoke the kernel syscall directly */
+    static inline int execveat(int dirfd, const char *pathname, char *const argv[], char *const envp[], int flags) {
+        return syscall(SYS_execveat, dirfd, pathname, argv, envp, flags);
     }
 
     #ifndef GLOB_BRACE
