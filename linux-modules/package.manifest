@@ -1,6 +1,6 @@
 [package]
 name = "linux-modules"
-version = "7.3.6"
+version = "7.4"
 description = "Driver modules for Mainline Linux Kernel"
 group = "system"
 dependencies = [

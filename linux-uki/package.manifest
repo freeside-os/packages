@@ -1,6 +1,6 @@
 [package]
 name = "linux-uki"
-version = "7.1.3"
+version = "7.4"
 description = "Unified Kernel Image (UKI) PE executable for Freeside boot"
 group = "system"
 dependencies = [
