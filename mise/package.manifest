@@ -14,8 +14,8 @@ dependencies = ["musl", "openssl", "zstd", "rust", "cmake", "pkgconf"]
 
 [build.environment]
 AWS_LC_SYS_NO_JITTER_ENTROPY = "1"
-CARGO_BUILD_JOBS = "2"
-CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1"
+CARGO_BUILD_JOBS = "1"
+CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16"
 CARGO_PROFILE_RELEASE_OPT_LEVEL = "2"
 OPENSSL_NO_VENDOR = "true"
 ZSTD_SYS_USE_PKG_CONFIG = "1"

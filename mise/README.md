@@ -15,4 +15,4 @@ Maintainer reference documentation for package version upgrades and security upd
 - Uses `compat-bin/{cc,c++}` wrappers to rewrite `--target=x86_64-unknown-linux-musl` to `--target=x86_64-freeside-linux-musl` for Freeside's LLVM/clang toolchain.
 - Unsets `DESTDIR` during `cargo build` so `cmake --install` inside `build.rs` (e.g. `libz-ng-sys`) writes to `OUT_DIR/lib`.
 - Sets `AWS_LC_SYS_NO_JITTER_ENTROPY = "1"`, `OPENSSL_NO_VENDOR = "true"`, and `ZSTD_SYS_USE_PKG_CONFIG = "1"` in `[build.environment]`.
-- Caps `CARGO_BUILD_JOBS = "2"` and `CARGO_PROFILE_RELEASE_OPT_LEVEL = "2"` in `[build.environment]` to avoid OOM SIGKILL when compiling `mise` (lib).
+- Sets `CARGO_BUILD_JOBS = "1"`, `CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16"`, and `CARGO_PROFILE_RELEASE_OPT_LEVEL = "2"` in `[build.environment]` to avoid OOM SIGKILL when compiling `mise` (lib) on memory-constrained hosts.
