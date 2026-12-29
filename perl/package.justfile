@@ -28,7 +28,8 @@ build:
         -Ud_getnetent_r \
         -Ud_gethostbyname_r \
         -Ud_gethostbyaddr_r \
-        -Ud_gethostent_r
+        -Ud_gethostent_r \
+        -Ud_crypt_r
     cd $PKG_NAME-$PKG_VERSION && make -j$(nproc)
 
 package:
