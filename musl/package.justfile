@@ -4,6 +4,8 @@ build:
 
 package:
     cd $PKG_NAME-$PKG_VERSION && make DESTDIR="$DESTDIR" install
+    # libxcrypt provides usr/include/crypt.h; drop musl's copy to avoid package file conflicts
+    rm -f "$DESTDIR/usr/include/crypt.h"
     # Use relative path; absolute paths fail to resolve during switch_root namespace transition
     rm -f "$DESTDIR/usr/lib/ld-musl-x86_64.so.1"
     ln -sf libc.so "$DESTDIR/usr/lib/ld-musl-x86_64.so.1"

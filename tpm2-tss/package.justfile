@@ -27,6 +27,8 @@ build:
 
 package:
     cd "$PKG_NAME-$PKG_VERSION" && make DESTDIR="$DESTDIR" install
+    # /run is an ephemeral tmpfs mounted at boot; runtime dirs are created via /usr/lib/tmpfiles.d
+    rm -rf "$DESTDIR/run"
     cd "$PKG_NAME-$PKG_VERSION" && install -Dm644 LICENSE -t "$DESTDIR/usr/share/licenses/$PKG_NAME"
     find "$DESTDIR" -type d -exec chmod 755 {} +
     [ -d "$DESTDIR/usr/bin" ] && find "$DESTDIR/usr/bin" -type f -exec chmod 755 {} + || true
