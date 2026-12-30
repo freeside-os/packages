@@ -7,7 +7,7 @@ group = "system"
 
 [[sources]]
 file = "straylight-1.1.0.tar.gz"
-checksum = { algorithm = "sha256", value = "97a71c5328490e4fa74fd1497104ffbc3c021fea778da4737b44105d645471fd" }
+checksum = { algorithm = "sha256", value = "ca0a3be580872b37faf83df40e8d52628922f443850a080f218a60055d6859bb" }
 
 [build]
 dependencies = ["musl", "rust"]
