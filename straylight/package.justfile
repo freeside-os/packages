@@ -18,6 +18,7 @@ package:
     cp "$PKG_NAME/target/release/straylight-registry" "$DESTDIR/usr/bin/straylight-registry"
     cp "$PKG_NAME/target/release/straylightd" "$DESTDIR/usr/libexec/straylightd"
     cp "$PKG_NAME/repos.toml" "$DESTDIR/usr/share/freeside/etc/freeside/repos.toml"
+    cp "$PKG_NAME/straylight.toml" "$DESTDIR/usr/share/freeside/etc/freeside/straylight.toml"
     cp "$PKG_NAME/systemd/straylightd.socket" "$DESTDIR/usr/lib/systemd/system/straylightd.socket"
     cp "$PKG_NAME/systemd/straylightd.service" "$DESTDIR/usr/lib/systemd/system/straylightd.service"
     cp "$PKG_NAME/systemd/straylight-recover.service" "$DESTDIR/usr/lib/systemd/system/straylight-recover.service"
@@ -31,6 +32,7 @@ package:
     find "$DESTDIR" -type d -exec chmod 755 {} +
     chmod 755 "$DESTDIR/usr/bin/straylight" "$DESTDIR/usr/bin/straylight-registry" "$DESTDIR/usr/libexec/straylightd"
     chmod 644 "$DESTDIR/usr/share/freeside/etc/freeside/repos.toml" \
+              "$DESTDIR/usr/share/freeside/etc/freeside/straylight.toml" \
               "$DESTDIR/usr/lib/systemd/system/straylightd.socket" \
               "$DESTDIR/usr/lib/systemd/system/straylightd.service" \
               "$DESTDIR/usr/lib/systemd/system/straylight-recover.service" \
